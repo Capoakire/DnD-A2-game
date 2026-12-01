@@ -169,6 +169,7 @@ input[type=text],select{font-size:11px;border:3px solid var(--ink);border-radius
 body.t1 .scene,body.t1 p{font-size:30px}body.t1 .words span{font-size:26px}body.t1 button{font-size:12px}
 body.t2 .scene,body.t2 p{font-size:38px}body.t2 .words span{font-size:32px}body.t2 button{font-size:14px}
 body.noani *{animation-play-state:paused!important}
+.flv{font-size:20px;color:#6b21a8}
 </style>
 </head>
 <body>
@@ -1654,6 +1655,107 @@ var FC={},OPEN=['Not this time!','Oops! Try again.','So close!','The team is not
 var _gb=gbEm;gbEm=function(h){try{if(h.indexOf('class="res lose"')>0&&h.indexOf('Game over')<0){var k=SI+'_'+P.id;FC[k]=(FC[k]||0)+1;var n=FC[k];
  h=h.replace(/(<p class="res lose">.*?<\/p>)<p>(.*?)<\/p>/,function(a,r,t){return r+'<p><b>'+OPEN[(n-1)%OPEN.length]+'</b> '+t+'</p>'+(n>1?'<p class="tip">'+HINT[(n-2)%HINT.length]+'</p>':'')})}}catch(e){}return _gb(h)};
 var _bg5=begin;begin=function(){FC={};return _bg5.apply(this,arguments)};
+
+/* ===================== v6: redesigned heroes (15x18) ===================== */
+(function(){function pad(a){return a.map(function(r){return (r+'...............').slice(0,15)})}
+Object.assign(PX,{
+fighter:['C#4a7dd8 H#b8c2d6 h#e5ecf7 s#f1c27d R#ef4444 Y#ffd23f y#ffd23f S#e5e7eb T#6b3f1a g#8d96a8 d#5b6478'].concat(pad([
+'....kRRk...kSk',
+'...kRRRRk..kSk',
+'..kkgHHgkk.kSk',
+'..kHhHHHHk.kSk',
+'..kHhgggHk.kSk',
+'..kgsssssgkkSk',
+'..kgskskskgkSk',
+'...kssssskkkSk',
+'...kkssskkYkSk',
+'.kkCCkkkCCkYYYk',
+'kRRkCCyyCCkkTk',
+'kRRRkCyyCCkkTk',
+'kkRRkCCCCCkskk',
+'.kkkkDDDDDkkk',
+'...kDDkkDDk',
+'...kddk.kddk',
+'..kTTTk.kTTTk',
+'..kkkkk.kkkkk'])),
+wizard:['C#8b5cf6 s#f1c27d w#ffffff o#67e8f9 y#ffd23f T#8a5a2b b#4a3322 g#d9dde6'].concat(pad([
+'.......kk....ko',
+'......kCCk..kooo',
+'.....kCCCCk..kok',
+'....kCyCCCk..kTk',
+'...kCCCCCCCk.kTk',
+'.kkkkkkkkkkkkTk',
+'..kkCCCCCCkk.kTk',
+'...kssssssk..kTk',
+'...kskssksk..kTk',
+'...kgsssskgk.kTk',
+'...kgggggggkkTk',
+'..kCgwwwwgCkTk',
+'.kCCCkwwkCCCkTk',
+'.kCCyyyyyyCCkTk',
+'.kCCCCCCCCCCkTk',
+'.kDDDDDDDDDDkTk',
+'..kbbbk.kbbbkTk',
+'..kkkkk.kkkkk'])),
+thief:['C#10b981 s#f1c27d S#e5e7eb y#ffd23f T#6b3f1a b#4a3322 r#ef4444 m#2b2140'].concat(pad([
+'....kkkkk',
+'...kCCCCCk',
+'..kCCCCCCCk',
+'..kCCmmmmCk...',
+'..kCmsmsmCk...',
+'..kCCmmmmCk..',
+'...kCCCCCkr',
+'..kkCCCCCkkrk',
+'.kDCCrrrrCCDk.kk',
+'kDDCCCyyCCCDkkSk',
+'kDDCCCCCCCCDkSk',
+'.kDCCCCCCCkkTk',
+'..kDDCCCDDk.kk',
+'...kDDkkDDk',
+'...kDDk.kDDk',
+'..kbbbk.kbbbk',
+'..kbbbk.kbbbk',
+'..kkkkk.kkkkk']))});
+Object.keys(PX).forEach(function(n){SV[n]=function(c){return pix(n,c)}});
+})();
+
+/* ===================== v7: multiple endings, celebrations, impact visuals ===================== */
+var END7=[
+ ["You bring the bell home, and the dragon follows you! He gives the village some gold to fix the bridge. The people cheer. You are legends!","You bring the bell home. The people of the village cheer! You are heroes!","You are tired and a little burnt, but you bring the bell home. The village rings it all night. You never forget this day."],
+ ["Gold! Jewels! You are rich pirates. You share the treasure with everyone, and the whole town has a party on your ship. You are legends!","Gold! Jewels! You are rich pirates. You sail home and share the treasure with everyone.","The storm was hard and the ship has holes, but you find some gold. It is enough to fix the ship and share with your friends."],
+ ["The robot is free and fixes your spaceship with new bright lights! “Thank you, friends!” You fly home as space legends.","The robot is free! “Thank you, friends!” he says. You fly home as space heroes.","The robot is free, but your spaceship is broken. The robot fixes it slowly, and you fly home late. You are brave space heroes."],
+ ["You carry Milo out of the house. He is safe! The ghost waves goodbye and all the lights turn on. Your friend is so happy. You are legends!","You carry Milo out of the house. He is safe! Your friend is so happy.","You carry Milo out. You are scared and cold, but he is safe. You promise to be more careful next time."],
+ ["You take the baby elephant back to his mother. She is so happy! She lifts you up with her trunk, and the whole herd cheers.","You take the baby elephant back to his mother. She is so happy!","You bring the baby elephant back, muddy and tired. His mother is so happy and gives you a soft hug with her trunk."],
+ ["Max says sorry with his big eyes. Mrs. Green laughs. “Best birthday ever!” she says, and the class shares the cake with Max too.","Max says sorry with his big eyes. Mrs. Green laughs. “Best birthday ever!” she says.","Max says sorry, but the cake is a little broken. Mrs. Green laughs anyway. “Still the best birthday!” she says."],
+ ["The child takes the medicine. In the morning she is better and plays in the snow with you, and the wolf watches from the hill. You are legends!","The child takes the medicine. In the morning she is better and plays in the snow. You are a mountain hero!","You are cold and tired, but the child takes the medicine. In the morning she is better. You are brave mountain heroes."]];
+var TIER7=[{t:'★★★ LEGENDARY ENDING 🏆',c:'#ffd23f'},{t:'★★ HAPPY ENDING 🎉',c:'#7dd3fc'},{t:'★ HARD-WON ENDING 🌅',c:'#fdba74'}];
+var FLV7={Strong:'Your team won with <b>strong</b> moves. Strong heroes never give up!',Smart:'Your team won with <b>smart</b> ideas. Clever heroes think first!',Sneaky:'Your team won with <b>sneaky</b> skills. Quiet heroes see everything!'};
+var _act7=act;act=async function(ok,c,key){try{P.sk=P.sk||{Strong:0,Smart:0,Sneaky:0};if(ok&&c&&c[1])P.sk[c[1]]++}catch(e){}
+ var t0=Date.now();
+ try{var k=kind(key,c,ok);(SFXT[k]||[]).forEach(function(q){if(q[1]=='thud'||q[1]=='crack'||q[1]=='roar')setTimeout(shk7,q[0])})}catch(e){}
+ var r=await _act7(ok,c,key);if(S5.ani){flash7(ok?'#fff6b0':'#ff3b3b');if(!ok)shk7()}return r};
+function art7(){return document.querySelector('#app .art svg')}
+function shk7(){var s=art7();if(!s||!S5.ani)return;try{s.animate([{transform:'translate(0,0)'},{transform:'translate(-4px,2px)'},{transform:'translate(4px,-2px)'},{transform:'translate(-3px,1px)'},{transform:'translate(2px,0)'},{transform:'translate(0,0)'}],{duration:320,easing:'steps(6)'})}catch(e){}}
+function flash7(col){var s=art7();if(!s)return;var r=document.createElementNS(NSV,'rect');r.setAttribute('width',400);r.setAttribute('height',200);r.setAttribute('fill',col);r.setAttribute('pointer-events','none');s.appendChild(r);r.animate([{opacity:.55},{opacity:.3},{opacity:.12},{opacity:0}],{duration:420,easing:'steps(4)'}).onfinish=function(){r.remove()}}
+function tr7(x,y){return 'translate('+x+'px,'+y+'px) scale(.62,.62)'}
+function celebrate7(tier){var s=art7();if(!s||!S5.ani)return;var L=document.createElementNS(NSV,'g');L.setAttribute('pointer-events','none');s.appendChild(L);
+ s.querySelectorAll('text.pn').forEach(function(t,j){var g=t.previousElementSibling,x=+t.getAttribute('x'),h=tier==2?3:14;g.animate([{transform:tr7(x,192)},{transform:tr7(x,192-h)},{transform:tr7(x,192)}],{duration:tier==2?1200:700,delay:j*110,iterations:Infinity,easing:'steps(4)'})});
+ if(tier==2){var sun=document.createElementNS(NSV,'rect');sun.setAttribute('width',400);sun.setAttribute('height',200);sun.setAttribute('fill','#ffb347');sun.setAttribute('opacity','.22');L.appendChild(sun)}
+ var cols=['#ffd23f','#ff4d6d','#7dd3fc','#86efac','#fff','#f9a8d4'],n=0;
+ var iv=setInterval(function(){if(!L.isConnected){clearInterval(iv);return}n++;
+  if(tier==0){var cx=60+Math.random()*280,cy=25+Math.random()*50,col=cols[n%cols.length];for(var i=0;i<12;i++){var a=i/12*Math.PI*2,r=document.createElementNS(NSV,'rect');r.setAttribute('width',4);r.setAttribute('height',4);r.setAttribute('fill',col);L.appendChild(r);
+   r.animate([{transform:'translate('+cx+'px,'+cy+'px)',opacity:1},{transform:'translate('+(cx+Math.cos(a)*28)+'px,'+(cy+Math.sin(a)*28)+'px)',opacity:1},{transform:'translate('+(cx+Math.cos(a)*34)+'px,'+(cy+Math.sin(a)*34+10)+'px)',opacity:0}],{duration:900,easing:'steps(6)'}).onfinish=function(){this.effect.target.remove()}}}
+  else if(tier==1){for(var i=0;i<6;i++){var x=Math.random()*396,r=document.createElementNS(NSV,'rect');r.setAttribute('width',4);r.setAttribute('height',6);r.setAttribute('fill',cols[(n+i)%cols.length]);L.appendChild(r);
+   r.animate([{transform:'translate('+x+'px,-8px)'},{transform:'translate('+(x+(Math.random()*30-15))+'px,208px)'}],{duration:1800,easing:'steps(18)'}).onfinish=function(){this.effect.target.remove()}}}
+  else{var x=40+Math.random()*320,r=document.createElementNS(NSV,'rect');r.setAttribute('width',3);r.setAttribute('height',5);r.setAttribute('fill','#7dd3fc');L.appendChild(r);r.animate([{transform:'translate('+x+'px,150px)',opacity:1},{transform:'translate('+x+'px,172px)',opacity:0}],{duration:900,easing:'steps(6)'}).onfinish=function(){this.effect.target.remove()}}},tier==0?650:tier==1?500:900);
+ var bn=document.createElementNS(NSV,'text');bn.setAttribute('x',200);bn.setAttribute('y',22);bn.setAttribute('text-anchor','middle');bn.setAttribute('font-family',"'Press Start 2P',monospace");bn.setAttribute('font-size',8);bn.setAttribute('fill',TIER7[tier].c);bn.setAttribute('stroke','#2b2140');bn.setAttribute('stroke-width',3);bn.setAttribute('paint-order','stroke');bn.textContent=TIER7[tier].t.replace(/ [^\sA-Z★]+$/,'');L.appendChild(bn);
+ bn.style.transformBox='fill-box';bn.style.transformOrigin='center';bn.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:900,iterations:Infinity,easing:'steps(3)'})}
+function end7(){try{var w=document.querySelector('#app h2.win');if(!w||w.dataset.e7)return;var sc=document.querySelector('#app .scene');w.dataset.e7=1;
+ var r=P.hp/P.max,tier=r>=.67?0:r>=.34?1:2,tx=END7[SI]?END7[SI][tier]:null,sk=P.sk||{},best=Object.keys(sk).sort(function(a,b){return sk[b]-sk[a]})[0];
+ w.textContent=TIER7[tier].t;if(sc&&tx)sc.textContent=tx;
+ if(sc){var p=document.createElement('p');p.className='flv';p.innerHTML=(sk[best]>0?FLV7[best]+' ':'')+'Hearts left: '+'❤️'.repeat(Math.max(0,P.hp))+' <i>Other endings: try again with different choices!</i>';sc.parentNode.insertBefore(p,sc.nextSibling)}
+ celebrate7(tier);try{MUS.win&&0}catch(e){}}catch(e){console.warn('end7',e)}}
+(function(){new MutationObserver(function(){end7()}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})})();
 
 menu();
 </script>
