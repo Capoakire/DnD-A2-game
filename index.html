@@ -1757,6 +1757,66 @@ function end7(){try{var w=document.querySelector('#app h2.win');if(!w||w.dataset
  celebrate7(tier);try{MUS.win&&0}catch(e){}}catch(e){console.warn('end7',e)}}
 (function(){new MutationObserver(function(){end7()}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})})();
 
+/* ===================== v8: Haunted House + Pirate fixes ===================== */
+(function(){var G=PXH.G,R=PXH.R,Ln=PXH.Ln,g=G(14,6);R(g,0,0,14,2,'T');R(g,0,0,14,1,'t');R(g,1,2,2,4,'D');R(g,11,2,2,4,'D');Ln(g,2,5,6,2,1,'D');Ln(g,11,5,7,2,1,'D');
+ PXH.fin('ledge',"T#a9743b t#c9924f D#6d4220",g);SV.ledge=function(c){return pix('ledge',c)}})();
+SCN['3_stairs']=SCN['3_stairs'].replace('cat 345 64 1.1','ledge 350 96 1;cat 358 76 .8');
+SCN['3_end']=SCN['3_end'].replace('cat 220 182 1.6','cat 236 184 .7;kid 272 186 .4');
+SCN['3_gate']=SCN['3_gate'].replace('cat 350 176 1.1','cat 350 176 .8');
+IMM.ledge=1;TG['1_chest']='chest';
+/* --- stairs: hero climbs and STAYS on the landing beside Milo --- */
+K.stairs3=async function(c,t,ok,ch){var v=ch[1],pts=[[222,186],[238,170],[256,152],[274,134],[292,114],[310,94],[334,76]],i,kf=[{x:c.hx,y:192}],b;
+ await hk(c,[{x:c.hx,y:192},{x:222,y:186}],500,'steps(5)');
+ if(v=='Strong'){b=ad(c,bub(222,150,'JUMP!'));kf=[{x:222,y:186},{x:238,y:170},{x:256,y:152},{x:262,y:122},{x:278,y:104},{x:292,y:114},{x:310,y:94},{x:334,y:76}];
+  await hk(c,kf,1800,'steps(16)');b.remove()}
+ else{b=ad(c,bub(222,150,v=='Sneaky'?'shh...':'This one!'));kf=[{x:222,y:186}];pts.slice(1).forEach(function(p){kf.push({x:p[0],y:p[1]-3});kf.push({x:p[0],y:p[1]})});
+  await hk(c,kf,v=='Sneaky'?3200:2600,'steps(14)');b.remove()}
+ c.stay=true;var cat=tgt(c,'cat');beep(700,.15,'triangle',.1);
+ if(cat){showB(c,cat.x,cat.y-cat.hh-8,'MIAOW!',900);oa(cat,[{dy:0},{dy:-10},{dy:0},{dy:-6},{dy:0}],700,'steps(5)')}
+ parts(c,334,74,6,['#ffd23f','#fff'],20,14,4,500);await sleep(800)};
+/* --- attic: spider leaves, box opens, Milo jumps out --- */
+K.attic=async function(c,t,ok,ch,key){var sp=tgt(c,'spider'),v=ch[1],tx=Math.round(t.x-t.hw-22),b;
+ await go(c,tx);
+ if(v=='Strong'){b=ad(c,bub(tx,150,'PUSH!'));await Promise.all([hk(c,[{x:tx,sy:.62},{x:tx+4,sy:.56},{x:tx+8,sy:.56},{x:tx+4,sy:.6}],800,'steps(8)'),wobble(t)]);b.remove();beep(120,.5,'sawtooth',.1)}
+ else if(v=='Smart'){for(var i=0;i<2;i++){b=ad(c,bub(tx,150,i?'♪ la la ♪':'♪ la ♪'));if(sp)oa(sp,[{dx:0},{dx:-4,r:-6},{dx:4,r:6},{dx:0}],700,'steps(4)');await sleep(700);b.remove()}
+  if(sp)await showB(c,sp.x,sp.y-sp.hh-6,'Zzz...',700)}
+ else{b=ad(c,bub(tx,150,'shh...'));await hk(c,[{x:tx},{x:tx+6,sy:.58},{x:tx+12,sy:.62},{x:tx+6,sy:.58}],1000,'steps(8)');b.remove()}
+ if(sp){await oa(sp,[{dy:0,op:1},{dy:-30,op:1},{dy:-70,op:.7},{dy:-110,op:.2},{dy:-140,op:0}],800,'steps(8)');sp.el.style.display='none'}
+ beep(200,.2,'square',.12);t.el.innerHTML=SV.chestO('#8b5a2b');pow(c,t.x,t.y-t.hh,'#fff');parts(c,t.x,t.y-t.hh,10,['#d6c7a0','#fff','#ffd23f'],30,24,8,600);
+ var mx=Math.round(t.x+t.hw+24),my=t.y,top=t.y-t.hh+4;
+ var mi=under(c,"<g><g>"+SV.cat()+"</g></g>").firstChild;
+ await an(mi,[{transform:'translate('+t.x+'px,'+top+'px) scale(.8)'},{transform:'translate('+(t.x+10)+'px,'+(top-44)+'px) scale(.8)'},{transform:'translate('+(t.x+36)+'px,'+(top-52)+'px) scale(.8)'},{transform:'translate('+(mx-8)+'px,'+(my-30)+'px) scale(.8)'},{transform:'translate('+mx+'px,'+my+'px) scale(.8)'}],900,'steps(9)');
+ mi.style.transform='translate('+mx+'px,'+my+'px) scale(.8)';mi.setAttribute('style','transform:translate('+mx+'px,'+my+'px) scale(.8)');
+ beep(740,.15,'triangle',.1);showB(c,mx,my-44,'MIAOW!',900);await hk(c,[{x:tx},{x:tx,y:178},{x:tx},{x:tx,y:178},{x:tx}],700,'steps(8)');await home(c,tx)};
+/* --- pirate chest: the lock opens, then the lid opens with coins --- */
+K.unlock=async function(c,t,ok,ch,key){var v=ch[1],tx=Math.round(t.x-t.hw-16),b;await go(c,tx);
+ if(v=='Smart'){await showB(c,tx,140,'TICK... TOCK...',800);await showB(c,tx,140,'A CLOCK!',700)}
+ else if(v=='Strong'){var r=ad(c,"<g><g><rect x='-3' y='-3' width='6' height='6' fill='#8a8f98' stroke='#2b2140' stroke-width='1.5'/></g></g>");
+  await Promise.all([hk(c,[{x:tx},{x:tx-8,r:-15},{x:tx+2,r:10},{x:tx}],500,'steps(4)'),r.firstChild.animate([{transform:'translate('+(tx+8)+'px,160px)'},{transform:'translate('+Math.round((tx+t.x)/2)+'px,128px)'},{transform:'translate('+Math.round(t.x-8)+'px,'+Math.round(t.y-t.hh*.45)+'px)'}],{duration:600,easing:'steps(6)',fill:'forwards'}).finished]);r.remove();beep(150,.2,'square',.15);pow(c,Math.round(t.x-8),Math.round(t.y-t.hh*.45),'#fff');showB(c,tx,140,'CRACK!',600)}
+ else{b=ad(c,bub(tx,150,'click... click...'));await hk(c,[{x:tx},{x:tx+4,sy:.58},{x:tx+6,sy:.6},{x:tx+4,sy:.58},{x:tx+6,sy:.6}],1000,'steps(8)');b.remove()}
+ beep(880,.12,'triangle',.12);await sleep(200);t.el.innerHTML=SV.chestO();beep(523,.3,'triangle',.1);
+ parts(c,t.x,t.y-t.hh,16,['#ffd23f','#fff2a8','#f5c518'],40,60,10,900);pow(c,t.x,t.y-t.hh,'#ffd23f');await showB(c,tx,140,'GOLD!',700);await home(c,tx)};
+/* --- crab rope trap: the crab is pulled up and gone --- */
+K.trap=async function(c,t,ok,ch,key){var cr=tgt(c,'crab');if(!cr)return K.bulb(c,t,ok,ch,key);var hx=Math.round(cr.x-cr.hw-72),b,lx=hx+22,i;
+ await go(c,hx);b=ad(c,bub(hx,150,'ROPE + LEAVES'));await hk(c,[{x:hx},{x:hx+3,sy:.56},{x:hx},{x:hx+3,sy:.56},{x:hx}],900,'steps(9)');b.remove();
+ var lv=ad(c,"<g>"+[0,1,2,3,4,5].map(function(i){return "<rect x='"+(lx+i*9)+"' y='"+(184+(i%2)*2)+"' width='8' height='4' fill='"+(i%2?'#2f9e55':'#5fd17a')+"'/>"}).join('')+"</g>");
+ await sleep(500);showB(c,cr.x,cr.y-cr.hh-6,'?!',700);
+ await oa(cr,[{dx:0},{dx:-10},{dx:-22},{dx:-34},{dx:-46}],1100,'steps(8)');
+ var cx=Math.round(cr.x-46),top=cr.y-cr.hh;beep(300,.1,'square',.1);b=ad(c,bub(hx,150,'SNAP!'));
+ var rope=ad(c,"<g><rect x='"+cx+"' y='0' width='3' height='200' fill='#e8dcc0' stroke='#2b2140' stroke-width='1'/></g>");
+ var N=function(y){return {transform:'translate(0px,'+y+'px)'}};
+ rope.firstChild.animate([N(top-200),N(top-200-60),N(top-200-170)],{duration:900,easing:'steps(9)',fill:'forwards'});
+ lv.remove();beep(900,.3,'sawtooth',.08);
+ await oa(cr,[{dy:0},{dy:-60,r:20},{dy:-170,r:-20}],900,'steps(9)');cr.el.style.display='none';rope.remove();b.remove();
+ parts(c,cx,40,8,['#fff','#e8dcc0'],20,16,4,500);
+ await showB(c,hx,140,'GOT HIM!',700);await hk(c,[{x:hx},{x:hx,y:176},{x:hx},{x:hx,y:176},{x:hx}],700,'steps(8)');await home(c,hx)};
+FK['3_stairs_Strong']='stairs3';FK['3_stairs_Sneaky']='stairs3';FK['3_stairs_Smart']='stairs3';
+FK['3_attic_Strong']='attic';FK['3_attic_Smart']='attic';FK['3_attic_Sneaky']='attic';
+FK['1_chest_Smart']='unlock';FK['1_chest_Strong']='unlock';FK['1_chest_Sneaky']='unlock';FK['1_island_Smart']='trap';
+/* keep the crab gone after the Strong fight too */
+var _act8=act;act=async function(ok,c,key){var r=await _act8(ok,c,key);try{if(ok&&key=='1_island'+'' ){}}catch(e){}
+ if(ok&&/_island$/.test(key)&&c[1]!='Sneaky'){var cr=document.querySelector("#app .art [data-n='crab']");if(cr)cr.style.display='none'}return r};
+
 menu();
 </script>
 </body>
