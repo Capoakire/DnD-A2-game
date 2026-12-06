@@ -170,6 +170,12 @@ body.t1 .scene,body.t1 p{font-size:30px}body.t1 .words span{font-size:26px}body.
 body.t2 .scene,body.t2 p{font-size:38px}body.t2 .words span{font-size:32px}body.t2 button{font-size:14px}
 body.noani *{animation-play-state:paused!important}
 .flv{font-size:20px;color:#6b21a8}
+.fa,.fb{transform-box:fill-box;transform-origin:50% 100%}
+.fa{animation:fal 3.6s steps(1) infinite,brt 2.4s steps(1) infinite alternate}
+.fb{opacity:0;animation:fbl 3.6s steps(1) infinite,brt 2.4s steps(1) infinite alternate}
+@keyframes fal{0%,40%{opacity:1}42%,55%{opacity:0}57%,88%{opacity:1}90%,95%{opacity:0}97%,100%{opacity:1}}
+@keyframes fbl{0%,40%{opacity:0}42%,55%{opacity:1}57%,88%{opacity:0}90%,95%{opacity:1}97%,100%{opacity:0}}
+@keyframes brt{0%{transform:scaleY(1)}100%{transform:scaleY(1.03)}}
 </style>
 </head>
 <body>
@@ -1542,8 +1548,9 @@ Object.keys(T).forEach(function(k){var t=T[k];t.len=t.lead.length;if(!t.bd)t.bd=
 function tr(n,k){var m=/^([A-G]#?)(\d)$/.exec(n);if(!m)return n;var v=NN[m[1]]+12*(+m[2])+k,o=Math.floor(v/12);return ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'][v-o*12]+o}
 function V(b,k,bpm,o){var t=JSON.parse(JSON.stringify(T[b]));['lead','bass','arp'].forEach(function(x){if(t[x])t[x]=t[x].map(function(n){return tr(n,k)})});t.bpm=bpm||t.bpm;if(o)Object.keys(o).forEach(function(x){t[x]=o[x]});return t}
 T.adv2=V('adv',2,140);T.pir2=V('pir',5,138);T.storm2=V('storm',-3,150);T.calm2=V('calm',5,104);T.sneak2=V('sneak',-2,104);T.sneak3=V('sneak',3,120);T.mys2=V('mys',-2,84);T.sneak4=V('sneak',5,116);T.jng2=V('jng',3,156);T.sneak5=V('sneak',2,112);T.mys3=V('mys',3,92);T.sch2=V('sch',3,132);T.storm3=V('storm',2,164);T.sneak6=V('sneak',-3,100);T.boss2=V('boss',2,150);T.sad2=V('sad',3,66);
-var MAP={'0_village':'calm','0_forest':'adv2','0_cave':'sneak','0_dragon':'boss','1_dock':'pir','1_sea':'storm','1_island':'pir2','1_chest':'mys','2_ship':'spc','2_asteroid':'storm2','2_planet':'calm2','2_robot':'sad','3_gate':'hnt','3_hall':'sneak2','3_stairs':'sneak3','3_attic':'mys2','4_camp':'sad2','4_river':'jng','4_tree':'sneak4','4_mud':'jng2','5_room':'sch','5_corridor':'sneak5','5_library':'mys3','5_culprit':'sch2','6_town':'frz','6_storm':'storm3','6_bridge':'sneak6','6_wolf':'boss2'};
-var THEME=['adv','pir','spc','hnt','jng','sch','frz'];
+T.xmas={bpm:132,ld:1.2,lt:'square',lv:.45,drums:['k','.','h','.','s','.','h','.'],lead:['E5','.','E5','.','E5','.','.','.','E5','.','E5','.','E5','.','.','.','E5','.','G5','.','C5','.','D5','.','E5','.','.','.','.','.','.','.','F5','.','F5','.','F5','.','F5','.','F5','.','E5','.','E5','.','E5','E5','E5','.','D5','.','D5','.','E5','.','D5','.','G5','.','.','.','.','.'],bass:['C3','.','C3','.','C3','.','C3','.','C3','.','C3','.','C3','.','C3','.','C3','.','E3','.','G2','.','G2','.','C3','.','.','.','.','.','.','.','F2','.','F2','.','F2','.','F2','.','F2','.','C3','.','C3','.','C3','.','G2','.','G2','.','G2','.','G2','.','G2','.','G2','.','.','.','.','.'],len:64,bd:1.8,bv:.9,sub:2};
+var MAP={'0_village':'calm','0_forest':'adv2','0_cave':'sneak','0_dragon':'boss','1_dock':'pir','1_sea':'storm','1_island':'pir2','1_chest':'mys','2_ship':'spc','2_asteroid':'storm2','2_planet':'calm2','2_robot':'sad','3_gate':'hnt','3_hall':'sneak2','3_stairs':'sneak3','3_attic':'mys2','4_camp':'sad2','4_river':'jng','4_tree':'sneak4','4_mud':'jng2','5_room':'sch','5_corridor':'sneak5','5_library':'mys3','5_culprit':'sch2','6_town':'frz','6_storm':'storm3','6_bridge':'sneak6','6_wolf':'boss2','7_square':'xmas','7_forest':'adv2','7_reindeer':'sad','7_cave':'mys3','7_tree':'xmas'};
+var THEME=['adv','pir','spc','hnt','jng','sch','frz','xmas'];
 function ready(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();if(!bus){bus=AC.createGain();bus.gain.value=on?.13:0;bus.connect(AC.destination);nb=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);var d=nb.getChannelData(0),i;for(i=0;i<d.length;i++)d[i]=Math.random()*2-1}return true}catch(e){return false}}
 function note(f,t,d,type,v){var o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(bus);o.start(t);o.stop(t+d+.03)}
 function drum(k,t){var g=AC.createGain();
@@ -1820,16 +1827,16 @@ var _act8=act;act=async function(ok,c,key){var r=await _act8(ok,c,key);try{if(ok
 /* ===================== v9: girl heroes, gender picker, ambient scenery ===================== */
 (function(){function pad(a){return a.map(function(r){return (r+'...............').slice(0,15)})}
 Object.assign(PX,{
-fighterF:['C#4a7dd8 H#b8c2d6 h#e5ecf7 s#f1c27d R#ef4444 Y#ffd23f y#ffd23f S#e5e7eb T#6b3f1a g#8d96a8 d#5b6478 a#8b4513 A#b8692d'].concat(pad([
+fighterF:['C#4a7dd8 H#b8c2d6 h#e5ecf7 s#f1c27d R#ef4444 Y#ffd23f y#ffd23f S#e5e7eb T#6b3f1a g#8d96a8 d#5b6478 a#8b4513 A#b8692d p#f49aa8'].concat(pad([
 '....kRRk...kSk',
 '...kRRRRk..kSk',
 '..kkgHHgkk.kSk',
-'.kaHhHHHHk.kSk',
+'.kRHhHHHHk.kSk',
 '.kaHhgggHk.kSk',
-'.kagsssssgkkSk',
+'.kagaAaAagkkSk',
 '.kagskskskgkSk',
-'.kakssssskkkSk',
-'.kakkssskkYkSk',
+'.kagskskskgkSk',
+'.kagpsRspgkkSk',
 '.kaCCkkkCCkYYYk',
 'kaakCCyyCCkkTk',
 'kaaakCyyCCkkTk',
@@ -1839,17 +1846,17 @@ fighterF:['C#4a7dd8 H#b8c2d6 h#e5ecf7 s#f1c27d R#ef4444 Y#ffd23f y#ffd23f S#e5e7
 '...kssk.kssk',
 '..kTTTk.kTTTk',
 '..kkkkk.kkkkk'])),
-wizardF:['C#8b5cf6 s#f1c27d w#ffffff o#67e8f9 y#ffd23f T#8a5a2b b#4a3322 a#c2762b R#e0566b'].concat(pad([
+wizardF:['C#8b5cf6 s#f1c27d w#ffffff o#67e8f9 y#ffd23f T#8a5a2b b#4a3322 a#c2762b R#e0566b p#f49aa8 A#e09a4f'].concat(pad([
 '.......kk....ko',
 '......kCCk..koo',
 '.....kCCCCk..ko',
 '....kCyCCCk..kT',
 '...kCCCCCCCk.kT',
 '.kkkkkkkkkkkkkT',
-'..kaayyyyaak.kT',
-'..kassssssak.kT',
+'..kaayyyRRak.kT',
+'..kaAaAaAaak.kT',
 '..kaskssksak.kT',
-'..kaassRssaakkT',
+'..kapsRsspak.kT',
 '.kaaksssskaaakT'.slice(0,15),
 '.kaCCCCCCCCaakT',
 '.kCCCCyyyyCCCkT',
@@ -1858,13 +1865,13 @@ wizardF:['C#8b5cf6 s#f1c27d w#ffffff o#67e8f9 y#ffd23f T#8a5a2b b#4a3322 a#c2762
 'kDDDDDDDDDDDDkT',
 '.kkkkkkkkkkkkkT',
 '...kbbk.kbbk.kT'])),
-thiefF:['C#10b981 s#f1c27d S#e5e7eb y#ffd23f T#6b3f1a b#4a3322 r#ef4444 m#2b2140 a#8b4513'].concat(pad([
-'....kkkkk',
+thiefF:['C#10b981 s#f1c27d S#e5e7eb y#ffd23f T#6b3f1a b#4a3322 r#ef4444 m#2b2140 a#8b4513 A#b8692d R#e0566b p#f49aa8'].concat(pad([
+'...kCkkkCk',
 '...kCCCCCk',
 '..kCCCCCCCk',
-'.rkCCmmmmCk',
-'.akCmsmsmCk',
-'.akCCmmmmCk',
+'.rkCCaAaACk',
+'.akCsksksCk',
+'.akCpsRspCk',
 '.akkCCCCCkr',
 '.akkCCCCCkkrk',
 'aDkDCCrrrrCCDk.kk',
@@ -1899,6 +1906,105 @@ setup=function(){SP.forEach(function(p,i){if(p._g==null){p._g=1;if(i%2==1&&p.h<3
    else if(/^(sun|moon)$/.test(n)){w=wrap(e);w.style.transformBox='fill-box';w.style.transformOrigin='center';w.animate([{transform:'scale(1)'},{transform:'scale(1.05)'}],{duration:2200,iterations:Infinity,direction:'alternate',easing:'steps(3)'})}
    else if(n=='gold'||n=='crystal'||n=='stars'){e.animate([{opacity:1},{opacity:.82},{opacity:1}],{duration:1400+Math.random()*800,iterations:Infinity,easing:'steps(3)'})}})}catch(e){}}
  new MutationObserver(function(){anim()}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})})();
+
+/* ===================== v10: Christmas story ===================== */
+(function(){var G=PXH.G,P=PXH.P,R=PXH.R,E=PXH.E,Pl=PXH.Pl,Ln=PXH.Ln;
+function tree(name,star){var g=G(24,37);Pl(g,[[12,2],[5,13],[19,13]],'C');Pl(g,[[12,9],[3,22],[21,22]],'C');Pl(g,[[12,16],[1,30],[23,30]],'C');R(g,10,30,4,6,'T');
+ Ln(g,12,4,19,13,1,'D');Ln(g,12,11,21,22,1,'D');Ln(g,12,18,23,30,1,'D');
+ Ln(g,7,12,16,14,1,'w');Ln(g,6,21,17,19,1,'w');Ln(g,4,28,20,25,1,'w');
+ [[10,8,'r'],[14,12,'y'],[8,17,'b'],[16,19,'r'],[11,22,'y'],[5,26,'r'],[18,27,'b'],[12,28,'y'],[13,6,'b']].forEach(function(o){P(g,o[0],o[1],o[2])});
+ if(star){R(g,11,0,3,3,'Y');P(g,12,-1+1,'Y');P(g,10,1,'Y');P(g,14,1,'Y')}
+ PXH.fin(name,"C#2f9e55 T#6b3f1a r#ef4444 y#ffd23f b#4aa3df w#ffffff Y#ffd23f",g)}
+tree('xtree',1);tree('xtreeN',0);
+var g=G(10,10);R(g,0,3,10,7,'C');R(g,0,2,10,2,'D');R(g,4,2,2,8,'y');R(g,0,5,10,2,'y','C');P(g,3,0,'y');P(g,6,0,'y');P(g,4,1,'y');P(g,5,1,'y');PXH.fin('gift',"C#ef4444 y#ffd23f",g);
+g=G(15,23);Pl(g,[[7,0],[2,7],[12,7]],'R');R(g,5,0,3,2,'w');R(g,2,6,11,2,'w');R(g,4,8,7,4,'s');P(g,5,9,'k');P(g,9,9,'k');P(g,7,10,'p');
+ Pl(g,[[3,11],[11,11],[10,17],[7,19],[4,17]],'w');R(g,1,14,2,6,'R');R(g,12,14,2,6,'R');R(g,3,15,9,6,'R');R(g,3,18,9,1,'k');R(g,7,18,1,1,'y');R(g,3,21,9,1,'w');R(g,1,19,2,2,'k');R(g,12,19,2,2,'k');R(g,3,22,3,1,'k');R(g,9,22,3,1,'k');
+ PXH.fin('santa',"R#d62828 w#ffffff s#f1c27d p#f49aa8 y#ffd23f",g);
+g=G(20,18);E(g,9,9,6,3,'C');E(g,9,10,4,1.4,'H','C');Ln(g,13,8,16,5,2,'C');E(g,17,5,3,2.6,'C');P(g,18,4,'k');P(g,19,6,'r');P(g,20,6,'r');Ln(g,16,3,15,0,1,'T');Ln(g,18,3,19,0,1,'T');P(g,14,1,'T');P(g,17,1,'T');
+ [4,7,11,14].forEach(function(x){R(g,x,11,1,5,'C');R(g,x,16,1,1,'k')});P(g,3,8,'w');R(g,12,6,1,4,'R');
+ PXH.fin('reindeer',"C#a8672f T#6b3f1a r#ef2b2b R#d62828 w#ffffff",g);
+g=G(13,13);Pl(g,[[6,0],[8,4],[12,5],[9,8],[10,12],[6,10],[2,12],[3,8],[0,5],[4,4]],'Y');R(g,5,4,3,4,'w');
+ PXH.fin('bigstar',"Y#ffd23f w#fff7c2",g);
+Object.keys(PX).forEach(function(n){if(!SV[n])SV[n]=function(c){return pix(n,c)}});
+SV.glow2=SV.glow})();
+/* ---- story ---- */
+var W=function(a){return a};
+ST.push({n:"The Christmas Star",i:"🎄",d:"Find the lost star for the village Christmas tree.",g:"linear-gradient(135deg,#fecaca,#15803d)",s:"square",sc:{
+square:{g:"linear-gradient(135deg,#1e3a8a,#93c5fd)",e:"🎄⭐❓",t:"It is Christmas Eve in the snow village. The big tree is ready, but the shiny star is gone! Old Mrs. Holly is sad. “Without the star, there is no Christmas,” she says. You see small footprints in the snow.",w:[["Christmas","a happy winter holiday"],["star","a shining light in the sky"],["footprints","marks that feet make in the snow"]],c:[["Follow the footprints.","",0,"","",0,"forest"]]},
+forest:{g:"linear-gradient(135deg,#1e3a5f,#bae6fd)",e:"🌲❄️🏔️",t:"The footprints go into the snowy forest. A huge pile of snow blocks the path. You cannot walk past it!",w:[["forest","a place with many trees"],["pile","a big heap of things"],["block","to stop something moving"]],c:[["Push the heavy snow away.","Strong",10,"You push and push. The snow falls down. The path is open!","The snow is too heavy. You fall in the snow. Try again!",1,"reindeer"],["Look at the map. Find another way.","Smart",8,"The map shows a small path. Good idea!","The map is upside down! You walk in a circle. Try again!",1,"reindeer"],["Dig a little tunnel.","Sneaky",9,"You dig very quietly. You go under the snow!","The tunnel falls down. Snow is on your head! Try again!",1,"reindeer"]]},
+reindeer:{g:"linear-gradient(135deg,#334155,#bae6fd)",e:"🦌🔴❄️",t:"You hear a small cry. A baby reindeer called Rudy is stuck in the deep snow. He is cold and afraid. “I saw a green goblin,” he says. “He ran to the ice cave!”",w:[["reindeer","a deer with big horns that pulls Santa’s sleigh"],["stuck","not able to move"],["afraid","feeling scared"]],c:[["Pull Rudy out of the snow.","Strong",10,"Pull! Pull! Rudy is free. He jumps happily!","Rudy is heavy and slippery. You fall down. Try again!",1,"cave"],["Sing a Christmas song for Rudy.","Smart",8,"Rudy feels calm and warm. He steps out by himself!","You forget the words. Rudy is still sad. Try again!",1,"cave"],["Dig carefully around his legs.","Sneaky",9,"You dig slowly and softly. Rudy walks out.","You dig too fast. Rudy is afraid. Try again!",1,"cave"]]},
+cave:{g:"linear-gradient(135deg,#0c4a6e,#7dd3fc)",e:"🧊👺⭐",t:"In the ice cave, you find a grumpy goblin with the star. “Go away!” he says. “Nobody invites me to Christmas. I am always alone.”",w:[["grumpy","angry and unhappy"],["invite","to ask someone to come to a party"],["alone","with no friends"]],c:[["Take the star from the goblin.","Strong",12,"You are very quick! You take the star. The goblin is surprised.","The goblin holds the star tight. He throws a snowball at you. Try again!",1,"tree"],["Invite the goblin to the Christmas party.","Smart",8,"“Really?” The goblin smiles. “Thank you! Take the star!”","“You do not mean it!” says the goblin. Try again!",1,"tree"],["Take the star when he looks away.","Sneaky",11,"The goblin looks at the ice. You take the star quietly.","The goblin sees you! “My star!” Try again!",1,"tree"]]},
+tree:{g:"linear-gradient(135deg,#1e3a8a,#fde68a)",e:"🎄⭐🪜",t:"Back in the village, everybody is waiting. The Christmas tree is very, very tall! How can you put the star on the top?",w:[["tall","very high"],["top","the highest part"],["ladder","steps for climbing up"]],c:[["Make a tower with your team.","Strong",11,"You stand on each other’s shoulders. The star is almost there!","The tower shakes and falls. Try again!",1,"end",1],["Use a long ladder.","Smart",8,"The ladder is just right. Climb up!","The ladder is too short. Try again!",1,"end",1],["Climb the tree like a squirrel.","Sneaky",10,"You climb the branches quickly and quietly.","A branch breaks! Try again!",1,"end",1]]},
+end:{g:"linear-gradient(135deg,#fde68a,#15803d)",e:"🎄⭐🎅🎁",t:"The star shines on the tree. Lights come on, and snow starts to fall. The goblin laughs with the children. Rudy is happy. Far away you hear: “Ho, ho, ho! Merry Christmas!”",w:[["shine","to give bright light"],["merry","happy and joyful"],["present","a gift"]],c:[]}}});
+ICO[7]='xtree';
+SCN['7_square']='#1e293b,#3b5aa8,#f8fafc,meadow,snow|moon 70 44 1.2;cabin 95 172 .5 #b45309;cabin 330 174 .45 #7c3aed;xtreeN 215 188 .62;granny 275 184 .32;snowman 160 186 .3;gift 120 190 .45 #ef4444;gift 250 192 .4 #3b82f6;pine 372 172 1.5';
+SCN['7_forest']='#1e3a5f,#7aa2d8,#f1f5f9,meadow,snow|moon 340 40 1;pine 36 172 1.5;pine 110 164 1.2;pine 345 172 1.7;pine 390 168 1.2;rock 238 188 .8 #dbe7f3';
+SCN['7_reindeer']='#334155,#8fb3de,#f1f5f9,meadow,snow|moon 60 44 1;pine 40 172 1.4;pine 365 172 1.6;reindeer 248 190 .85;rock 222 197 .3 #f1f5f9;rock 276 197 .26 #e2ecf6';
+SCN['7_cave']='#0c4a6e,#38bdf8,#bae6fd,cavein,dust|glow 55 112 1 #7dd3fc;crystal 55 172 1.4 #67e8f9;glow 350 112 1 #a5f3fc;crystal 355 172 1.7 #a5f3fc;bigstar 222 172 .9;goblin 268 186 .6';
+SCN['7_tree']='#1e293b,#3b5aa8,#f8fafc,meadow,snow|moon 340 44 1.1;cabin 80 172 .5 #b45309;xtreeN 245 190 1.1;granny 160 184 .32;kid 320 186 .38 #ec4899;gift 190 192 .4 #ef4444;pine 380 172 1.4';
+SCN['7_end']='#0f172a,#312e81,#f8fafc,meadow,snow|moon 60 40 1.2;cabin 85 172 .5 #b45309;xtree 235 190 1.1;reindeer 160 188 .55;santa 330 188 .6;gift 290 192 .4 #3b82f6;gift 365 192 .4 #10b981;goblin 195 188 .45;kid 275 188 .36 #ec4899';
+Object.assign(WX,{'7_square':'snow','7_forest':'snow','7_reindeer':'snow','7_cave':'dust','7_tree':'snow','7_end':'snow'});
+IMM.xtree=1;IMM.xtreeN=1;IMM.bigstar=1;IMM.santa=1;IMM.reindeer=1;
+PRI.push('reindeer');
+END7[7]=["The star shines brighter than ever! The goblin brings cookies for everyone, Rudy gives rides in the snow, and Santa leaves a present for each hero. It is the best Christmas ever. You are legends!","The star shines on the tree. Lights come on, and snow starts to fall. The goblin laughs with the children. Rudy is happy. “Merry Christmas!”","The star is a little bent and the tree has some broken branches, but it still shines. You are tired and cold. The village drinks hot chocolate together. Merry Christmas!"];
+FK['7_forest_Strong']='push';FK['7_reindeer_Strong']='pull';FK['7_reindeer_Smart']='talk';FK['7_cave_Smart']='talk';FK['7_cave_Strong']='hit';
+BADS['7_forest']='tumble';
+
+var _act10=act;act=async function(ok,c,key){var r=await _act10(ok,c,key);
+ try{if(ok&&S5.ani!==undefined){var a=document.querySelector('#app .art svg');if(a){
+  if(key=='7_forest')a.querySelectorAll("g[data-n='rock']").forEach(function(e){e.style.display='none'});
+  if(key=='7_reindeer'){a.querySelectorAll("g[data-n='rock']").forEach(function(e){e.style.display='none'});var rd=a.querySelector("g[data-n='reindeer']");if(rd)rd.animate([{opacity:1}],{duration:1})}
+  if(key=='7_cave'){var st=a.querySelector("g[data-n='bigstar']");if(st)st.style.display='none'}
+  if(key=='7_tree'){var tr=a.querySelector("g[data-n='xtreeN']");if(tr)tr.innerHTML=SV.xtree()}}}}catch(e){}
+ return r};
+
+/* ===================== v11: slim sailor-uniform girl heroes + goblin ending ===================== */
+(function(){
+var BASE=[
+'..kaak.kaak....',
+'..kaakkkaak....',
+'...kaaaaaak....',
+'...kyymyyk.....',
+'..kaAsAsAak....',
+'..kaswswsak....',
+'..kasksksak....',
+'..kapsRspak....',
+'...kkssskk.....',
+'..kCCwwwCCk....',
+'.kwkCCRCCkwk...',
+'.kwkwCCCwkwk...',
+'..kkkCCCkkk....',
+'...kCCCCCk.....',
+'..kDDCDCDDk....',
+'...kss.ssk.....',
+'...kRR.RRk.....',
+'...kRR.RRk.....',
+'...kkk.kkk.....'];
+function put(r,i,c,s){var a=r[i].split(''),k;for(k=0;k<s.length;k++)if(s[k]!='.')a[c+k]=s[k];r[i]=a.join('')}
+function mk(cls){var r=BASE.slice(),i;for(i=5;i<=12;i++)put(r,i,0,'aa');
+ if(cls!='f'){for(i=5;i<=11;i++)put(r,i,11,'aa')}
+ if(cls=='f'){for(i=0;i<=8;i++)put(r,i,12,'kSk');put(r,9,11,'kYYY');put(r,10,11,'kS')}
+ if(cls=='w'){for(i=3;i<=17;i++)put(r,i,13,'kT');put(r,0,13,'ko');put(r,1,12,'koo');put(r,2,13,'ko');put(r,6,10,'.')}
+ if(cls=='t'){put(r,9,12,'kSk');put(r,10,12,'kSk');put(r,11,12,'kTk');put(r,12,12,'kk')}
+ return r}
+var pal={f:'C#4a7dd8 s#f1c27d w#ffffff y#ffd23f R#e0566b p#f49aa8 S#e5e7eb Y#ffd23f T#8a5a2b m#ef4444 a#f2c94c A#fbe38a',
+ w:'C#8b5cf6 s#f1c27d w#ffffff y#ffd23f R#e0566b p#f49aa8 o#67e8f9 T#8a5a2b m#38bdf8 a#3b4a9c A#5f78d6',
+ t:'C#10b981 s#f1c27d w#ffffff y#ffd23f R#e0566b p#f49aa8 S#e5e7eb T#8a5a2b m#22c55e a#f08cb6 A#f7b6d2'};
+['f','w','t'].forEach(function(c,i){var n=['fighterF','wizardF','thiefF'][i];PX[n]=[pal[c]].concat(mk(c).map(function(x){return (x+'...............').slice(0,15)}));SV[n]=function(col){return pix(n,col)}});
+})();
+/* ---- goblin only joins the party if he was invited (Smart choice in the ice cave) ---- */
+var GBASE=["The star shines brighter than ever! {G}The goblin brings cookies for everyone, {/G}Rudy gives rides in the snow, and Santa leaves a present for each hero. It is the best Christmas ever. You are legends!","The star shines on the tree. Lights come on, and snow starts to fall. {G}The goblin laughs with the children. {/G}Rudy is happy. “Merry Christmas!”","The star is a little bent and the tree has some broken branches, but it still shines. {G}The goblin shares his hot chocolate. {/G}You are tired and cold, but happy. Merry Christmas!"];
+var _act11=act;act=async function(ok,c,key){var r=await _act11(ok,c,key);if(ok&&key=='7_cave'&&c[1]=='Smart')P.gob=1;return r};
+var _end11=end7;end7=function(){if(SI==7){END7[7]=GBASE.map(function(t){return t.replace(/\{G\}(.*?)\{\/G\}/g,function(a,b){return P.gob?b:''})});
+ var s=document.querySelector('#app .art svg');if(s&&!s.dataset.gb){s.dataset.gb=1;var g=s.querySelector("g[data-n='goblin']");if(g){if(!P.gob)g.style.display='none';else if(S5.ani)g.animate([{transform:'translateY(0px)',composite:'add'},{transform:'translateY(-8px)',composite:'add'},{transform:'translateY(0px)',composite:'add'}],{duration:800,iterations:Infinity,easing:'steps(4)'})}}}
+ return _end11()};
+
+/* ===================== v12: livelier girl sprites (blink, swaying tails, breathing) ===================== */
+['fighterF','wizardF','thiefF'].forEach(function(n){var r=PX[n].slice(),i;
+ r[6]=r[6].replace('swsws','sssss');r[7]=r[7].replace('sksks','skkks');
+ for(i=10;i<=13;i++)r[i]=r[i].replace(/^aa/,'.a');
+ PX[n+'_b']=r;SV[n+'_b']=function(c){return pix(n+'_b',c)}});
+var _pix12=pix;pix=function(n,c){if(PX[n+'_b'])return "<g class='fa'>"+_pix12(n,c)+"</g><g class='fb'>"+_pix12(n+'_b',c)+"</g>";return _pix12(n,c)};
 
 menu();
 </script>
