@@ -1817,6 +1817,89 @@ FK['1_chest_Smart']='unlock';FK['1_chest_Strong']='unlock';FK['1_chest_Sneaky']=
 var _act8=act;act=async function(ok,c,key){var r=await _act8(ok,c,key);try{if(ok&&key=='1_island'+'' ){}}catch(e){}
  if(ok&&/_island$/.test(key)&&c[1]!='Sneaky'){var cr=document.querySelector("#app .art [data-n='crab']");if(cr)cr.style.display='none'}return r};
 
+/* ===================== v9: girl heroes, gender picker, ambient scenery ===================== */
+(function(){function pad(a){return a.map(function(r){return (r+'...............').slice(0,15)})}
+Object.assign(PX,{
+fighterF:['C#4a7dd8 H#b8c2d6 h#e5ecf7 s#f1c27d R#ef4444 Y#ffd23f y#ffd23f S#e5e7eb T#6b3f1a g#8d96a8 d#5b6478 a#8b4513 A#b8692d'].concat(pad([
+'....kRRk...kSk',
+'...kRRRRk..kSk',
+'..kkgHHgkk.kSk',
+'.kaHhHHHHk.kSk',
+'.kaHhgggHk.kSk',
+'.kagsssssgkkSk',
+'.kagskskskgkSk',
+'.kakssssskkkSk',
+'.kakkssskkYkSk',
+'.kaCCkkkCCkYYYk',
+'kaakCCyyCCkkTk',
+'kaaakCyyCCkkTk',
+'kkaakCCCCCkskk',
+'.kCCCCCCCCCCk',
+'.kDDDDDDDDDDk',
+'...kssk.kssk',
+'..kTTTk.kTTTk',
+'..kkkkk.kkkkk'])),
+wizardF:['C#8b5cf6 s#f1c27d w#ffffff o#67e8f9 y#ffd23f T#8a5a2b b#4a3322 a#c2762b R#e0566b'].concat(pad([
+'.......kk....ko',
+'......kCCk..koo',
+'.....kCCCCk..ko',
+'....kCyCCCk..kT',
+'...kCCCCCCCk.kT',
+'.kkkkkkkkkkkkkT',
+'..kaayyyyaak.kT',
+'..kassssssak.kT',
+'..kaskssksak.kT',
+'..kaassRssaakkT',
+'.kaaksssskaaakT'.slice(0,15),
+'.kaCCCCCCCCaakT',
+'.kCCCCyyyyCCCkT',
+'kCCCCCCCCCCCCkT',
+'kCCCCCCCCCCCCkT',
+'kDDDDDDDDDDDDkT',
+'.kkkkkkkkkkkkkT',
+'...kbbk.kbbk.kT'])),
+thiefF:['C#10b981 s#f1c27d S#e5e7eb y#ffd23f T#6b3f1a b#4a3322 r#ef4444 m#2b2140 a#8b4513'].concat(pad([
+'....kkkkk',
+'...kCCCCCk',
+'..kCCCCCCCk',
+'.rkCCmmmmCk',
+'.akCmsmsmCk',
+'.akCCmmmmCk',
+'.akkCCCCCkr',
+'.akkCCCCCkkrk',
+'aDkDCCrrrrCCDk.kk',
+'kDDCCCyyCCCDkkSk',
+'kDDCCCCCCCCDkSk',
+'.kDCCCCCCCkkTk',
+'.kDDDDDDDDDk.kk',
+'kDDDDDDDDDDDk',
+'...kssk.kssk',
+'..kbbbk.kbbbk',
+'..kbbbk.kbbbk',
+'..kkkkk.kkkkk']))});
+Object.keys(PX).forEach(function(n){SV[n]=function(c){return pix(n,c)}});
+})();
+H.push({n:'Fighter♀',i:'🛡️',s:{Strong:3,Smart:0,Sneaky:1}},{n:'Wizard♀',i:'🔮',s:{Strong:0,Smart:3,Sneaky:1}},{n:'Thief♀',i:'🗝️',s:{Strong:1,Smart:0,Sneaky:3}});
+HK['Fighter♀']='fighterF';HK['Wizard♀']='wizardF';HK['Thief♀']='thiefF';
+function pv(i){var h=+document.getElementById('h'+i).value,g=+document.getElementById('g'+i).value,e=document.getElementById('pv'+i);if(e)e.innerHTML=sprSvg(HK[H[h+3*g].n],PC[i%6],44)}
+function readSP(){SP.forEach(function(p,i){var n=document.getElementById("n"+i),h=document.getElementById("h"+i),g=document.getElementById("g"+i);if(n){p.name=n.value;p.h=+h.value+3*(g?+g.value:0)}})}
+setup=function(){SP.forEach(function(p,i){if(p._g==null){p._g=1;if(i%2==1&&p.h<3)p.h+=3}});
+ el(`<h1>${sprSvg(ICO[SI],null,28)} ${ST[SI].n}</h1><p class="sub">Who is in your team? (2–6 players)</p><div class="card">`+SP.map(function(p,i){var c=p.h%3,g=p.h>=3?1:0;return `<div class="row"><span class="pv" id="pv${i}">${sprSvg(HK[H[p.h].n],PC[i%6],44)}</span><input type="text" id="n${i}" value="${esc(p.name)}" placeholder="Name ${i+1}" maxlength="14"><select id="h${i}" onchange="pv(${i})">`+H.slice(0,3).map(function(x,j){return `<option value="${j}"${j==c?" selected":""}>${x.n}</option>`}).join("")+`</select><select id="g${i}" onchange="pv(${i})"><option value="0"${g?"":" selected"}>Boy ♂</option><option value="1"${g?" selected":""}>Girl ♀</option></select></div>`}).join("")+`<p class="sub">Fighter = strong · Wizard = smart · Thief = sneaky</p></div>`
+ +(SP.length<6?`<button onclick="addP()">+ Add a player</button>`:"")+(SP.length>2?`<button onclick="delP()">- Remove last player</button>`:"")
+ +`<button class="main" onclick="begin()">Start the adventure!</button><button onclick="menu()">← Back</button>`)};
+/* ---- ambient scenery: drifting clouds, swaying trees, flickering fire, flapping bats, pulsing sun ---- */
+(function(){function wrap(el){var w=document.createElementNS(NSV,'g');while(el.firstChild)w.appendChild(el.firstChild);el.appendChild(w);return w}
+ function anim(){try{if(!S5.ani)return;var s=document.querySelector('#app .art svg');if(!s||s.dataset.amb)return;s.dataset.amb=1;
+  s.querySelectorAll('g[data-n]').forEach(function(e){var n=e.getAttribute('data-n'),w,d=3000+Math.random()*2500;
+   if(n=='cloud'){w=wrap(e);w.animate([{transform:'translateX(-14px)'},{transform:'translateX(14px)'}],{duration:16000+Math.random()*8000,iterations:Infinity,direction:'alternate',easing:'steps(28)'})}
+   else if(/^(tree|bigtree|pine|palm|bush|jtree)$/.test(n)){w=wrap(e);w.style.transformBox='fill-box';w.style.transformOrigin='50% 100%';w.animate([{transform:'skewX(-2deg)'},{transform:'skewX(2deg)'}],{duration:d,iterations:Infinity,direction:'alternate',easing:'steps(5)'})}
+   else if(/^(torch|candle|campfire)$/.test(n)){w=wrap(e);w.style.transformBox='fill-box';w.style.transformOrigin='50% 100%';w.animate([{transform:'scaleY(1)'},{transform:'scaleY(1.04)'},{transform:'scaleY(.97)'},{transform:'scaleY(1.03)'}],{duration:500,iterations:Infinity,easing:'steps(2)'})}
+   else if(n=='glow'){e.animate([{opacity:1},{opacity:.7},{opacity:.9},{opacity:.75}],{duration:900,iterations:Infinity,easing:'steps(2)'})}
+   else if(/^(bat|bird)$/.test(n)){w=wrap(e);w.animate([{transform:'translate(-10px,0px)'},{transform:'translate(0px,-5px)'},{transform:'translate(10px,0px)'},{transform:'translate(0px,4px)'},{transform:'translate(-10px,0px)'}],{duration:4000+Math.random()*2000,iterations:Infinity,easing:'steps(16)'})}
+   else if(/^(sun|moon)$/.test(n)){w=wrap(e);w.style.transformBox='fill-box';w.style.transformOrigin='center';w.animate([{transform:'scale(1)'},{transform:'scale(1.05)'}],{duration:2200,iterations:Infinity,direction:'alternate',easing:'steps(3)'})}
+   else if(n=='gold'||n=='crystal'||n=='stars'){e.animate([{opacity:1},{opacity:.82},{opacity:1}],{duration:1400+Math.random()*800,iterations:Infinity,easing:'steps(3)'})}})}catch(e){}}
+ new MutationObserver(function(){anim()}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})})();
+
 menu();
 </script>
 </body>
