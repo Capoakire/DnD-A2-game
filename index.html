@@ -176,6 +176,11 @@ body.noani *{animation-play-state:paused!important}
 @keyframes fal{0%,40%{opacity:1}42%,55%{opacity:0}57%,88%{opacity:1}90%,95%{opacity:0}97%,100%{opacity:1}}
 @keyframes fbl{0%,40%{opacity:0}42%,55%{opacity:1}57%,88%{opacity:0}90%,95%{opacity:1}97%,100%{opacity:0}}
 @keyframes brt{0%{transform:scaleY(1)}100%{transform:scaleY(1.03)}}
+.fw1,.fw2,.fv{display:none}
+.wk .fa,.wk .fb{display:none}.wk .fw1,.wk .fw2{display:inline}
+.wk .fw1{animation:wk1 .5s steps(1) infinite}.wk .fw2{animation:wk2 .5s steps(1) infinite}
+@keyframes wk1{0%{opacity:1}50%{opacity:0}100%{opacity:1}}@keyframes wk2{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+.vc .fa,.vc .fb,.vc .fw1,.vc .fw2{display:none!important}.vc .fv{display:inline}
 </style>
 </head>
 <body>
@@ -1999,12 +2004,73 @@ var _end11=end7;end7=function(){if(SI==7){END7[7]=GBASE.map(function(t){return t
  var s=document.querySelector('#app .art svg');if(s&&!s.dataset.gb){s.dataset.gb=1;var g=s.querySelector("g[data-n='goblin']");if(g){if(!P.gob)g.style.display='none';else if(S5.ani)g.animate([{transform:'translateY(0px)',composite:'add'},{transform:'translateY(-8px)',composite:'add'},{transform:'translateY(0px)',composite:'add'}],{duration:800,iterations:Infinity,easing:'steps(4)'})}}}
  return _end11()};
 
+/* ===================== v13: original mage + ninja girls, walk and victory poses ===================== */
+(function(){function pad(a){return a.map(function(r){return (r+'...............').slice(0,15)})}
+PX.wizardF=['C#6aa6e8 a#f4f7fb A#cfd8e6 s#f1c27d w#ffffff y#ffd23f m#38bdf8 o#67e8f9 T#8a5a2b b#4a3322 R#e0566b p#f49aa8'].concat(pad([
+'...kkkkkkk...ko',
+'..kaaaaaaak.koo',
+'..kaAaaaAak..ko',
+'..kayymyyak..kT',
+'.kkaAsAsAakk.kT',
+'.ssaswswsass.kT',
+'.kkasksksakk.kT',
+'..kapsRspak..kT',
+'...kkssskk...kT',
+'.aakwwCwwkaa.kT',
+'.aakwwCwwkaa.kT',
+'.aakwCCCwkaa.kT',
+'..akwwwwwka..kT',
+'...kwwwwwk...kT',
+'..kwwCCCwwk..kT',
+'..kwwwwwwwk..kT',
+'..kCCCCCCCk..kT',
+'...kbb.bbk...kT',
+'...kkk.kkk...kT']));
+PX.thiefF=['C#10b981 N#2f3b66 a#232034 A#46406e s#f1c27d w#ffffff S#e5e7eb y#ffd23f R#e0566b p#f49aa8 T#8a5a2b b#4a3322'].concat(pad([
+'...kkkkkkk.....',
+'..kaaaaaaak....',
+'..kaAaaaAak....',
+'CCkCCCCCCCk....',
+'C.kaAsAsAak....',
+'..kaswswsak....',
+'..kasksksak....',
+'..kapsRspak....',
+'...kCCCCCk.....',
+'..kNNNNNNk..kS.',
+'.kCkNNNNNkNkSkS',
+'.kCkNNNNNkNk.kS'.slice(0,15),
+'.kCkkNNNkk.....',
+'..kCkNNNNk.....',
+'...kNNNNNk.....',
+'...kNN.NNk.....',
+'...kNN.NNk.....',
+'...kbb.bbk.....',
+'...kkk.kkk.....']));
+['wizardF','thiefF'].forEach(function(n){SV[n]=function(c){return pix(n,c)}});
+})();
+
 /* ===================== v12: livelier girl sprites (blink, swaying tails, breathing) ===================== */
 ['fighterF','wizardF','thiefF'].forEach(function(n){var r=PX[n].slice(),i;
  r[6]=r[6].replace('swsws','sssss');r[7]=r[7].replace('sksks','skkks');
  for(i=10;i<=13;i++)r[i]=r[i].replace(/^aa/,'.a');
  PX[n+'_b']=r;SV[n+'_b']=function(c){return pix(n+'_b',c)}});
 var _pix12=pix;pix=function(n,c){if(PX[n+'_b'])return "<g class='fa'>"+_pix12(n,c)+"</g><g class='fb'>"+_pix12(n+'_b',c)+"</g>";return _pix12(n,c)};
+
+/* ===================== v13b: walk + victory frames for the girls ===================== */
+(function(){function put(r,i,c,s){var a=r[i].split(''),k;for(k=0;k<s.length;k++)if(s[k]!='.')a[c+k]=s[k];r[i]=a.join('')}
+['fighterF','wizardF','thiefF'].forEach(function(n){var b=PX[n],r;
+ r=b.slice();put(r,16,0,'..kss...ssk');put(r,17,0,'..kRR...RRk');put(r,18,0,'.kRR.....RRk');put(r,19,0,'.kkk.....kkk');
+ r[16]=r[16].slice(0,15);r[17]=r[17].slice(0,15);r[18]=r[18].slice(0,15);r[19]=r[19].slice(0,15);PX[n+'_w1']=r;
+ r=b.slice();put(r,16,0,'....kssk.....');put(r,17,0,'....kRRk.....');put(r,18,0,'....kRRk.....');put(r,19,0,'....kkk......');PX[n+'_w2']=r;
+ r=b.slice();r[6]=r[6].replace('swsws','sksks');r[7]=r[7].replace('sksks','sssss');r[8]=r[8].replace('sRsp','RRRp').replace('psRsp','pRRRp');
+ [6,7,8,9].forEach(function(i){put(r,i,0,'ks')});[10,11,12,13].forEach(function(i){put(r,i,0,'..')});PX[n+'_v']=r;
+ ['_w1','_w2','_v'].forEach(function(s){SV[n+s]=function(c){return pix(n+s,c)}})});
+var _p=pix;pix=function(n,c){if(PX[n+'_b'])return "<g class='fa'>"+_p(n,c)+"</g><g class='fb'>"+_p(n+'_b',c)+"</g>"+(PX[n+'_w1']?"<g class='fw1'>"+_p(n+'_w1',c)+"</g><g class='fw2'>"+_p(n+'_w2',c)+"</g><g class='fv'>"+_p(n+'_v',c)+"</g>":'');return _p(n,c)};
+var _hk=hk;hk=function(c,arr,ms,ease){var mv=false,px=c.px==null?c.hx:c.px;arr.forEach(function(k){var x=k.x==null?c.hx:k.x;if(Math.abs(x-px)>2)mv=true;px=x});
+ if(mv)c.h.classList.add('wk');var p=_hk(c,arr,ms,ease);if(mv)p.then(function(){c.h.classList.remove('wk')});return p};
+var _mv=mvg;mvg=function(o,pts,ms,d){setTimeout(function(){o.g.classList.add('wk')},d||0);var p=_mv(o,pts,ms,d);p.then(function(){o.g.classList.remove('wk')});return p};
+var _cel=celebrate7;celebrate7=function(t){_cel(t);try{document.querySelectorAll('#app .art svg text.pn').forEach(function(x){x.previousElementSibling.classList.add('vc')})}catch(e){}};
+var _a13=act;act=async function(ok,c,key){var r=await _a13(ok,c,key);try{if(ok){var h=document.querySelector('#app .art svg #ah');if(h){h.classList.add('vc');setTimeout(function(){h.classList.remove('vc')},1200)}}}catch(e){}return r}})();
 
 menu();
 </script>
