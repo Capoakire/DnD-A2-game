@@ -181,6 +181,18 @@ body.noani *{animation-play-state:paused!important}
 .wk .fw1{animation:wk1 .5s steps(1) infinite}.wk .fw2{animation:wk2 .5s steps(1) infinite}
 @keyframes wk1{0%{opacity:1}50%{opacity:0}100%{opacity:1}}@keyframes wk2{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
 .vc .fa,.vc .fb,.vc .fw1,.vc .fw2{display:none!important}.vc .fv{display:inline}
+.pzt{margin:6px 0}
+.pzans,.pzsent{min-height:46px;border:3px solid var(--ink);background:var(--chip);padding:8px;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:1.1em}
+.pzpool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.chip{border:3px solid var(--ink);background:#fff;color:var(--ink);padding:8px 12px;font:inherit;cursor:pointer;box-shadow:3px 3px 0 var(--ink);border-radius:0}
+.chip.on{background:#fde047}.chip.used{opacity:.25;box-shadow:none}.chip.gone{display:none}
+.chip.right{background:#86efac}.chip.wrong{background:#fca5a5}
+.blank{display:inline-block;min-width:70px;border-bottom:3px solid var(--ink);text-align:center;font-weight:bold}
+.pzshake{animation:pzs .4s steps(4)}@keyframes pzs{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pzpool.x{}
+.pzans,.pzpool{display:flex!important}.pzsent{display:block!important;line-height:1.8}
+button.chip{width:auto!important;display:inline-block!important;flex:none;margin:0!important;padding:6px 12px!important}
+.pzpool{justify-content:center}
 </style>
 </head>
 <body>
@@ -1937,21 +1949,21 @@ var W=function(a){return a};
 ST.push({n:"The Christmas Star",i:"🎄",d:"Find the lost star for the village Christmas tree.",g:"linear-gradient(135deg,#fecaca,#15803d)",s:"square",sc:{
 square:{g:"linear-gradient(135deg,#1e3a8a,#93c5fd)",e:"🎄⭐❓",t:"It is Christmas Eve in the snow village. The big tree is ready, but the shiny star is gone! Old Mrs. Holly is sad. “Without the star, there is no Christmas,” she says. You see small footprints in the snow.",w:[["Christmas","a happy winter holiday"],["star","a shining light in the sky"],["footprints","marks that feet make in the snow"]],c:[["Follow the footprints.","",0,"","",0,"forest"]]},
 forest:{g:"linear-gradient(135deg,#1e3a5f,#bae6fd)",e:"🌲❄️🏔️",t:"The footprints go into the snowy forest. A huge pile of snow blocks the path. You cannot walk past it!",w:[["forest","a place with many trees"],["pile","a big heap of things"],["block","to stop something moving"]],c:[["Push the heavy snow away.","Strong",10,"You push and push. The snow falls down. The path is open!","The snow is too heavy. You fall in the snow. Try again!",1,"reindeer"],["Look at the map. Find another way.","Smart",8,"The map shows a small path. Good idea!","The map is upside down! You walk in a circle. Try again!",1,"reindeer"],["Dig a little tunnel.","Sneaky",9,"You dig very quietly. You go under the snow!","The tunnel falls down. Snow is on your head! Try again!",1,"reindeer"]]},
-reindeer:{g:"linear-gradient(135deg,#334155,#bae6fd)",e:"🦌🔴❄️",t:"You hear a small cry. A baby reindeer called Rudy is stuck in the deep snow. He is cold and afraid. “I saw a green goblin,” he says. “He ran to the ice cave!”",w:[["reindeer","a deer with big horns that pulls Santa’s sleigh"],["stuck","not able to move"],["afraid","feeling scared"]],c:[["Pull Rudy out of the snow.","Strong",10,"Pull! Pull! Rudy is free. He jumps happily!","Rudy is heavy and slippery. You fall down. Try again!",1,"cave"],["Sing a Christmas song for Rudy.","Smart",8,"Rudy feels calm and warm. He steps out by himself!","You forget the words. Rudy is still sad. Try again!",1,"cave"],["Dig carefully around his legs.","Sneaky",9,"You dig slowly and softly. Rudy walks out.","You dig too fast. Rudy is afraid. Try again!",1,"cave"]]},
-cave:{g:"linear-gradient(135deg,#0c4a6e,#7dd3fc)",e:"🧊👺⭐",t:"In the ice cave, you find a grumpy goblin with the star. “Go away!” he says. “Nobody invites me to Christmas. I am always alone.”",w:[["grumpy","angry and unhappy"],["invite","to ask someone to come to a party"],["alone","with no friends"]],c:[["Take the star from the goblin.","Strong",12,"You are very quick! You take the star. The goblin is surprised.","The goblin holds the star tight. He throws a snowball at you. Try again!",1,"tree"],["Invite the goblin to the Christmas party.","Smart",8,"“Really?” The goblin smiles. “Thank you! Take the star!”","“You do not mean it!” says the goblin. Try again!",1,"tree"],["Take the star when he looks away.","Sneaky",11,"The goblin looks at the ice. You take the star quietly.","The goblin sees you! “My star!” Try again!",1,"tree"]]},
+reindeer:{g:"linear-gradient(135deg,#334155,#bae6fd)",e:"🦌🔴❄️",t:"You hear a small cry. A baby reindeer called Rudy is stuck in the deep snow. He is cold and afraid. “I saw a big green orc,” he says. “He ran to the ice cave!”",w:[["reindeer","a deer with big horns that pulls Santa’s sleigh"],["stuck","not able to move"],["afraid","feeling scared"]],c:[["Pull Rudy out of the snow.","Strong",10,"Pull! Pull! Rudy is free. He jumps happily!","Rudy is heavy and slippery. You fall down. Try again!",1,"cave"],["Sing a Christmas song for Rudy.","Smart",8,"Rudy feels calm and warm. He steps out by himself!","You forget the words. Rudy is still sad. Try again!",1,"cave"],["Dig carefully around his legs.","Sneaky",9,"You dig slowly and softly. Rudy walks out.","You dig too fast. Rudy is afraid. Try again!",1,"cave"]]},
+cave:{g:"linear-gradient(135deg,#0c4a6e,#7dd3fc)",e:"🧊👺⭐",t:"In the ice cave, you find a grumpy orc with the star. “Go away!” he says. “Nobody invites me to Christmas. I am always alone.”",w:[["grumpy","angry and unhappy"],["invite","to ask someone to come to a party"],["alone","with no friends"]],c:[["Take the star from the orc.","Strong",12,"You are very quick! You take the star. The orc is surprised.","The orc holds the star tight. He throws a snowball at you. Try again!",1,"tree"],["Invite the orc to the Christmas party.","Smart",8,"“Really?” The orc smiles. “Thank you! Take the star!”","“You do not mean it!” says the orc. Try again!",1,"tree"],["Take the star when he looks away.","Sneaky",11,"The orc looks at the ice. You take the star quietly.","The orc sees you! “My star!” Try again!",1,"tree"]]},
 tree:{g:"linear-gradient(135deg,#1e3a8a,#fde68a)",e:"🎄⭐🪜",t:"Back in the village, everybody is waiting. The Christmas tree is very, very tall! How can you put the star on the top?",w:[["tall","very high"],["top","the highest part"],["ladder","steps for climbing up"]],c:[["Make a tower with your team.","Strong",11,"You stand on each other’s shoulders. The star is almost there!","The tower shakes and falls. Try again!",1,"end",1],["Use a long ladder.","Smart",8,"The ladder is just right. Climb up!","The ladder is too short. Try again!",1,"end",1],["Climb the tree like a squirrel.","Sneaky",10,"You climb the branches quickly and quietly.","A branch breaks! Try again!",1,"end",1]]},
-end:{g:"linear-gradient(135deg,#fde68a,#15803d)",e:"🎄⭐🎅🎁",t:"The star shines on the tree. Lights come on, and snow starts to fall. The goblin laughs with the children. Rudy is happy. Far away you hear: “Ho, ho, ho! Merry Christmas!”",w:[["shine","to give bright light"],["merry","happy and joyful"],["present","a gift"]],c:[]}}});
+end:{g:"linear-gradient(135deg,#fde68a,#15803d)",e:"🎄⭐🎅🎁",t:"The star shines on the tree. Lights come on, and snow starts to fall. The orc laughs with the children. Rudy is happy. Far away you hear: “Ho, ho, ho! Merry Christmas!”",w:[["shine","to give bright light"],["merry","happy and joyful"],["present","a gift"]],c:[]}}});
 ICO[7]='xtree';
 SCN['7_square']='#1e293b,#3b5aa8,#f8fafc,meadow,snow|moon 70 44 1.2;cabin 95 172 .5 #b45309;cabin 330 174 .45 #7c3aed;xtreeN 215 188 .62;granny 275 184 .32;snowman 160 186 .3;gift 120 190 .45 #ef4444;gift 250 192 .4 #3b82f6;pine 372 172 1.5';
 SCN['7_forest']='#1e3a5f,#7aa2d8,#f1f5f9,meadow,snow|moon 340 40 1;pine 36 172 1.5;pine 110 164 1.2;pine 345 172 1.7;pine 390 168 1.2;rock 238 188 .8 #dbe7f3';
 SCN['7_reindeer']='#334155,#8fb3de,#f1f5f9,meadow,snow|moon 60 44 1;pine 40 172 1.4;pine 365 172 1.6;reindeer 248 190 .85;rock 222 197 .3 #f1f5f9;rock 276 197 .26 #e2ecf6';
-SCN['7_cave']='#0c4a6e,#38bdf8,#bae6fd,cavein,dust|glow 55 112 1 #7dd3fc;crystal 55 172 1.4 #67e8f9;glow 350 112 1 #a5f3fc;crystal 355 172 1.7 #a5f3fc;bigstar 222 172 .9;goblin 268 186 .6';
+SCN['7_cave']='#0c4a6e,#38bdf8,#bae6fd,cavein,dust|glow 55 112 1 #7dd3fc;crystal 55 172 1.4 #67e8f9;glow 350 112 1 #a5f3fc;crystal 355 172 1.7 #a5f3fc;bigstar 222 172 .9;goblin 292 186 .8';
 SCN['7_tree']='#1e293b,#3b5aa8,#f8fafc,meadow,snow|moon 340 44 1.1;cabin 80 172 .5 #b45309;xtreeN 245 190 1.1;granny 160 184 .32;kid 320 186 .38 #ec4899;gift 190 192 .4 #ef4444;pine 380 172 1.4';
 SCN['7_end']='#0f172a,#312e81,#f8fafc,meadow,snow|moon 60 40 1.2;cabin 85 172 .5 #b45309;xtree 235 190 1.1;reindeer 160 188 .55;santa 330 188 .6;gift 290 192 .4 #3b82f6;gift 365 192 .4 #10b981;goblin 195 188 .45;kid 275 188 .36 #ec4899';
 Object.assign(WX,{'7_square':'snow','7_forest':'snow','7_reindeer':'snow','7_cave':'dust','7_tree':'snow','7_end':'snow'});
 IMM.xtree=1;IMM.xtreeN=1;IMM.bigstar=1;IMM.santa=1;IMM.reindeer=1;
 PRI.push('reindeer');
-END7[7]=["The star shines brighter than ever! The goblin brings cookies for everyone, Rudy gives rides in the snow, and Santa leaves a present for each hero. It is the best Christmas ever. You are legends!","The star shines on the tree. Lights come on, and snow starts to fall. The goblin laughs with the children. Rudy is happy. “Merry Christmas!”","The star is a little bent and the tree has some broken branches, but it still shines. You are tired and cold. The village drinks hot chocolate together. Merry Christmas!"];
+END7[7]=["The star shines brighter than ever! The orc brings cookies for everyone, Rudy gives rides in the snow, and Santa leaves a present for each hero. It is the best Christmas ever. You are legends!","The star shines on the tree. Lights come on, and snow starts to fall. The orc laughs with the children. Rudy is happy. “Merry Christmas!”","The star is a little bent and the tree has some broken branches, but it still shines. You are tired and cold. The village drinks hot chocolate together. Merry Christmas!"];
 FK['7_forest_Strong']='push';FK['7_reindeer_Strong']='pull';FK['7_reindeer_Smart']='talk';FK['7_cave_Smart']='talk';FK['7_cave_Strong']='hit';
 BADS['7_forest']='tumble';
 
@@ -1998,10 +2010,10 @@ var pal={f:'C#4a7dd8 s#f1c27d w#ffffff y#ffd23f R#e0566b p#f49aa8 S#e5e7eb Y#ffd
 ['f','w','t'].forEach(function(c,i){var n=['fighterF','wizardF','thiefF'][i];PX[n]=[pal[c]].concat(mk(c).map(function(x){return (x+'...............').slice(0,15)}));SV[n]=function(col){return pix(n,col)}});
 })();
 /* ---- goblin only joins the party if he was invited (Smart choice in the ice cave) ---- */
-var GBASE=["The star shines brighter than ever! {G}The goblin brings cookies for everyone, {/G}Rudy gives rides in the snow, and Santa leaves a present for each hero. It is the best Christmas ever. You are legends!","The star shines on the tree. Lights come on, and snow starts to fall. {G}The goblin laughs with the children. {/G}Rudy is happy. “Merry Christmas!”","The star is a little bent and the tree has some broken branches, but it still shines. {G}The goblin shares his hot chocolate. {/G}You are tired and cold, but happy. Merry Christmas!"];
+var GBASE=["The star shines brighter than ever! {G}The orc brings cookies for everyone, {/G}Rudy gives rides in the snow, and Santa leaves a present for each hero. It is the best Christmas ever. You are legends!","The star shines on the tree. Lights come on, and snow starts to fall. {G}The orc laughs with the children. {/G}Rudy is happy. “Merry Christmas!”","The star is a little bent and the tree has some broken branches, but it still shines. {G}The orc shares his hot chocolate. {/G}You are tired and cold, but happy. Merry Christmas!"];
 var _act11=act;act=async function(ok,c,key){var r=await _act11(ok,c,key);if(ok&&key=='7_cave'&&c[1]=='Smart')P.gob=1;return r};
 var _end11=end7;end7=function(){if(SI==7){END7[7]=GBASE.map(function(t){return t.replace(/\{G\}(.*?)\{\/G\}/g,function(a,b){return P.gob?b:''})});
- var s=document.querySelector('#app .art svg');if(s&&!s.dataset.gb){s.dataset.gb=1;var g=s.querySelector("g[data-n='goblin']");if(g){if(!P.gob)g.style.display='none';else if(S5.ani)g.animate([{transform:'translateY(0px)',composite:'add'},{transform:'translateY(-8px)',composite:'add'},{transform:'translateY(0px)',composite:'add'}],{duration:800,iterations:Infinity,easing:'steps(4)'})}}}
+ var s=document.querySelector('#app .art svg');if(s&&!s.dataset.gb){s.dataset.gb=1;var g=s.querySelector("g[data-n='goblin']");if(g){if(P.id!='end'){}else if(!P.gob)g.style.display='none';else if(S5.ani)g.animate([{transform:'translateY(0px)',composite:'add'},{transform:'translateY(-8px)',composite:'add'},{transform:'translateY(0px)',composite:'add'}],{duration:800,iterations:Infinity,easing:'steps(4)'})}}}
  return _end11()};
 
 /* ===================== v13: original mage + ninja girls, walk and victory poses ===================== */
@@ -2071,6 +2083,131 @@ var _hk=hk;hk=function(c,arr,ms,ease){var mv=false,px=c.px==null?c.hx:c.px;arr.f
 var _mv=mvg;mvg=function(o,pts,ms,d){setTimeout(function(){o.g.classList.add('wk')},d||0);var p=_mv(o,pts,ms,d);p.then(function(){o.g.classList.remove('wk')});return p};
 var _cel=celebrate7;celebrate7=function(t){_cel(t);try{document.querySelectorAll('#app .art svg text.pn').forEach(function(x){x.previousElementSibling.classList.add('vc')})}catch(e){}};
 var _a13=act;act=async function(ok,c,key){var r=await _a13(ok,c,key);try{if(ok){var h=document.querySelector('#app .art svg #ah');if(h){h.classList.add('vc');setTimeout(function(){h.classList.remove('vc')},1200)}}}catch(e){}return r}})();
+
+/* ===================== v14: Smart = reorder the sentence, Sneaky = pick the right word ===================== */
+var PZ14={
+/* Smart: correct sentence */
+"Ask the fisherman for help.":"Can you help us cross the river, please?",
+"Tell the goblin a funny story.":"The goblin sat on his own hat!",
+"Make a deal: “Give us the bell and we will go away.”":"Give us the bell and we will go away.",
+"Read the map and find a calm way.":"Turn left at the big red rock.",
+"Make a rope trap with leaves.":"First tie the rope to a tree.",
+"Answer the riddle. (Hint: it tells the time!)":"The answer is a clock.",
+"Ask the computer for the best way.":"Computer, show us the safe way.",
+"Say hello in simple English.":"Hello! We are friends from Earth.",
+"Use a tool to open the way.":"Put the long stick under the rock.",
+"Say: “Hello! Where is Milo?”":"Hello! Where is Milo?",
+"Use a torch to find a safe way.":"I can see the safe steps.",
+"Sing a quiet song to the spider.":"Sleep little spider, sleep tonight.",
+"Build a small raft with wood.":"We need wood to build a raft.",
+"Throw a stone to the other side.":"The snake will look at the noise.",
+"Talk softly and show him fruit.":"Do not be afraid, my friend.",
+"Look at the size of the footprints.":"The footprints are small with four toes.",
+"Look in the books for a clue.":"This book is about dogs and cake.",
+"Say kindly: “Max, give us the cake!”":"Max, please give us the cake.",
+"Use your compass to find the path.":"The compass shows the way north.",
+"Put wood boards on the ice.":"Put the boards on the ice.",
+"Give the wolf your food.":"Here is some food for you.",
+"Look at the map. Find another way.":"Let us find another way on the map.",
+"Sing a Christmas song for Rudy.":"We wish you a merry Christmas.",
+"Invite the orc to the Christmas party.":"Come to our Christmas party, please.",
+"Use a long ladder.":"Use a long ladder to reach the star."};
+var PS14={
+/* Sneaky: [sentence with ___, right, wrong1, wrong2] */
+"Sneak past the goblin.":["I walk ___ past the goblin.","quietly","loudly","angrily"],
+"Take the bell when he sleeps.":["The dragon is sleeping, so I must be ___.","quiet","loud","fast"],
+"Jump from rock to rock and pull the boat.":["I jump from rock ___ rock.","to","at","in"],
+"Walk quietly around the crab.":["I walk ___ around the crab.","quietly","quiet","loud"],
+"Open the lock with a thin stick.":["I open the lock ___ a thin stick.","with","on","at"],
+"Fly fast through the gaps.":["I fly ___ the gaps.","through","under","at"],
+"Do a funny dance.":["I dance ___ the alien.","with","on","in"],
+"Slide a rope under the rock.":["I slide a rope ___ the rock.","under","in","at"],
+"Run past the ghost.":["I run ___ the ghost.","past","in","on"],
+"Walk on the sides of the steps.":["I walk on the sides ___ the steps.","of","at","in"],
+"Take Milo very quietly.":["I take Milo very ___.","quietly","quiet","quieter"],
+"Walk on the rocks quietly.":["I walk on the rocks ___.","quietly","quiet","loud"],
+"Run fast and stay low.":["I run fast and stay ___.","low","lowly","slow"],
+"Put branches under his feet.":["I put branches ___ his feet.","under","over","at"],
+"Follow the footprints quietly.":["I follow the footprints ___.","quietly","quiet","loud"],
+"Creep around the shelf.":["I creep ___ the shelf.","around","in","on"],
+"Show Max a biscuit and take the cake.":["I show Max a biscuit and ___ the cake.","take","takes","taking"],
+"Follow animal tracks.":["I follow the animal ___.","tracks","trucks","tricks"],
+"Cross slowly, step by step.":["I cross the ice ___.","slowly","slow","slows"],
+"Walk slowly around the wolf.":["I walk ___ around the wolf.","slowly","slow","fast"],
+"Dig a little tunnel.":["I dig very ___.","quietly","quiet","loud"],
+"Dig carefully around his legs.":["I dig ___ around his legs.","carefully","careful","care"],
+"Take the star when he looks away.":["I take the star when he looks ___.","away","at","in"],
+"Climb the tree like a squirrel.":["I climb the tree ___ a squirrel.","like","as","for"]};
+function key14(a){return a.map(function(x){return x.w}).join('|')}
+function shuf14(a){var b=a.slice(),i,j,t,n=0;do{n++;for(i=b.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=b[i];b[i]=b[j];b[j]=t}}while(n<20&&b.length>2&&key14(b)==key14(a));return b}
+function pzEnd14(i,ok,msgTxt){
+ var c=P.st.sc[P.id].c[i],m=me(),r=document.getElementById('r');
+ try{sfx(ok)}catch(e){}
+ var p=document.getElementById('pz');if(p)p.classList.add(ok?'pzok':'pzbad');
+ var run=function(){return act(ok,c,SI+'_'+P.id)};
+ run().then(function(){
+  if(ok)m.stars++;else P.hp=Math.max(0,P.hp-c[5]);
+  var hs=document.getElementById('hearts'),st=document.getElementById('stc');if(hs)hs.innerHTML=heartsHtml();if(st)st.textContent=m.stars;fx(ok,c[5],0);
+  var msg=`<p class="res ${ok?"win":"lose"}">${ok?"Correct! ⭐":"Not quite ❌"}</p><p>${msgTxt}</p><p>${ok?c[3]:c[4]}</p>`+(!ok?`<p class="lose"><b>−${c[5]} ❤️</b></p>`:"");
+  if(P.hp<=0){r.innerHTML=gbEm(msg+`<h2 class="lose">Game over 💀</h2><p>The team has no hearts. Talk together and try again!</p><button class="main" onclick="begin()">Try again</button><button onclick="menu()">Choose another story</button>`);return}
+  r.innerHTML=gbEm(msg+`<button class="main" id="nx">${ok?"Next player’s turn →":"Next player tries again →"}</button>`);
+  var nx=document.getElementById("nx");nx.onclick=function(){P.t=(P.t+1)%P.pl.length;show(ok?c[6]:P.id)};
+  nx.focus();try{nx.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}})}
+var _pick14=pick;
+pick=function(i){
+ var c=P.st.sc[P.id].c[i],m=me(),sk=c[1],h;
+ if(sk=='Smart'&&PZ14[c[0]])return pickSmart14(i,c,m);
+ if(sk=='Sneaky'&&PS14[c[0]])return pickSneaky14(i,c,m);
+ return _pick14(i)};
+function pickSmart14(i,c,m){
+ var tgt=PZ14[c[0]],w=tgt.split(' '),pool=shuf14(w.map(function(x,k){return {w:x,k:k}})),got=[],power=m.h.s.Smart>=3;
+ el(hud()+`<div class="card"><div id="stage">${art(P.st.sc[P.id],P.id)}</div><h2>${c[0]}</h2><p class="pzt">🧠 <b>Smart challenge</b>: tap the words in the right order.</p><div id="pz"><div class="pzans" id="pza"></div><div class="pzpool" id="pzp"></div></div><div id="r"><button class="main" id="pzc">Check ✔</button>${power?`<button id="pzh">✨ ${esc(m.h.n)} power: hint</button>`:''}<button id="pzr">↺ Reset</button></div></div>`);
+ function draw(){
+  var a=document.getElementById('pza'),p=document.getElementById('pzp');if(!a)return;
+  a.innerHTML=got.length?got.map(function(o,n){return `<button class="chip on" data-n="${n}">${esc(o.w)}</button>`}).join(''):'<span class="pzph">…</span>';
+  p.innerHTML=pool.map(function(o){var u=got.indexOf(o)>=0;return `<button class="chip${u?' used':''}" data-k="${o.k}"${u?' disabled':''}>${esc(o.w)}</button>`}).join('');
+  [].forEach.call(a.querySelectorAll('.chip'),function(b){b.onclick=function(){got.splice(+b.dataset.n,1);draw();try{beep(260,.04,'square',.04)}catch(e){}}});
+  [].forEach.call(p.querySelectorAll('.chip'),function(b){b.onclick=function(){var o=pool.filter(function(x){return x.k==+b.dataset.k})[0];got.push(o);draw();try{beep(520,.04,'square',.04)}catch(e){}}})}
+ draw();
+ document.getElementById('pzr').onclick=function(){got=[];draw()};
+ var hb=document.getElementById('pzh');
+ if(hb)hb.onclick=function(){var n=0;while(n<got.length&&got[n].k==n)n++;got=got.slice(0,n);var nx=pool.filter(function(x){return x.k==n})[0];if(nx)got.push(nx);draw();hb.remove()};
+ document.getElementById('pzc').onclick=function(){
+  if(got.length<w.length){var a=document.getElementById('pza');a.classList.add('pzshake');setTimeout(function(){a.classList.remove('pzshake')},400);return}
+  var ok=got.every(function(o,n){return o.w==w[n]});
+  [].forEach.call(document.querySelectorAll('#pz .chip,#r button'),function(b){b.disabled=true});
+  document.getElementById('r').innerHTML='';
+  pzEnd14(i,ok,ok?`<b>${esc(tgt)}</b> 🔊`:`The sentence is: <b>${esc(tgt)}</b>`);
+  try{say(tgt)}catch(e){}}}
+function pickSneaky14(i,c,m){
+ var d=PS14[c[0]],right=d[1],opts=shuf14(d.slice(1).map(function(x){return {w:x}})),power=m.h.s.Sneaky>=3;
+ var sent=function(fill){return esc(d[0]).replace('___',`<span class="blank">${fill?esc(fill):'&nbsp;&nbsp;&nbsp;&nbsp;'}</span>`)};
+ el(hud()+`<div class="card"><div id="stage">${art(P.st.sc[P.id],P.id)}</div><h2>${c[0]}</h2><p class="pzt">🤫 <b>Sneaky challenge</b>: choose the correct word.</p><div id="pz"><div class="pzsent" id="pzs">${sent('')}</div><div class="pzpool" id="pzp">${opts.map(function(o){return `<button class="chip opt" data-w="${esc(o.w)}">${esc(o.w)}</button>`}).join('')}</div></div><div id="r">${power?`<button id="pzh">✨ ${esc(m.h.n)} power: remove a wrong word</button>`:''}</div></div>`);
+ var hb=document.getElementById('pzh');
+ if(hb)hb.onclick=function(){var w=[].filter.call(document.querySelectorAll('#pzp .opt:not(.gone)'),function(b){return b.dataset.w!=right})[0];if(w){w.classList.add('gone');w.disabled=true}hb.remove()};
+ [].forEach.call(document.querySelectorAll('#pzp .opt'),function(b){b.onclick=function(){
+  var ok=b.dataset.w==right;document.getElementById('pzs').innerHTML=sent(b.dataset.w);
+  [].forEach.call(document.querySelectorAll('#pzp .opt'),function(x){x.disabled=true;if(x.dataset.w==right)x.classList.add('right');else if(x==b)x.classList.add('wrong')});
+  document.getElementById('r').innerHTML='';
+  var full=d[0].replace('___',right);
+  pzEnd14(i,ok,ok?`<b>${esc(full)}</b> 🔊`:`The correct sentence is: <b>${esc(full)}</b>`);
+  try{say(full)}catch(e){}}})}
+
+/* ===================== v15: Christmas orc with a Santa hat (replaces the goblin in story 7) ===================== */
+(function(){var G=PXH.G,P=PXH.P,R=PXH.R,E=PXH.E,Pl=PXH.Pl,Ln=PXH.Ln,fin=PXH.fin,g=G(34,36);
+R(g,10,28,5,6,'C');R(g,18,28,5,6,'C');R(g,9,33,7,2,'T');R(g,17,33,7,2,'T');
+E(g,16,24,7,6,'V');R(g,10,27,13,3,'V');R(g,10,29,13,1,'D','V');R(g,10,26,13,1,'t');
+R(g,6,19,4,8,'C');R(g,22,19,4,6,'C');R(g,26,21,3,3,'C');
+R(g,27,6,4,18,'T');R(g,28,6,1,18,'t');E(g,29,8,4,5,'T');
+E(g,16,14,8,7,'C');R(g,8,12,2,4,'C');R(g,24,12,2,4,'C');
+R(g,11,12,3,3,'e');R(g,19,12,3,3,'e');P(g,12,13,'k');P(g,20,13,'k');Ln(g,10,10,14,12,1,'D');Ln(g,23,10,18,12,1,'D');
+R(g,15,14,3,3,'D');R(g,10,18,13,3,'k');R(g,11,17,2,2,'w');R(g,20,17,2,2,'w');R(g,12,19,9,1,'D');
+/* santa hat */
+R(g,8,7,17,3,'W');R(g,9,3,15,4,'S');R(g,11,1,11,3,'S');R(g,14,0,6,2,'S');R(g,22,0,5,3,'S');R(g,25,1,4,4,'S');R(g,27,3,4,4,'W');R(g,9,5,15,1,'D','S');
+fin('orc','C#4f8a3a V#8b5a2b T#7a4a22 t#a8743a e#ffe14d S#dc2626 W#ffffff',g);
+var _po=pix;pix=function(n,c){return _po(n=='goblin'&&typeof SI!='undefined'&&SI==7&&PX.orc?'orc':n,c)};var _ss=sprSvg;sprSvg=function(n,c,h,cl){return _ss(n=='goblin'&&typeof SI!='undefined'&&SI==7&&PX.orc?'orc':n,c,h,cl)};
+if(typeof PX!='undefined'&&PX.orc==null){}
+})();
 
 menu();
 </script>
