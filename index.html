@@ -2013,7 +2013,7 @@ var pal={f:'C#4a7dd8 s#f1c27d w#ffffff y#ffd23f R#e0566b p#f49aa8 S#e5e7eb Y#ffd
 var GBASE=["The star shines brighter than ever! {G}The orc brings cookies for everyone, {/G}Rudy gives rides in the snow, and Santa leaves a present for each hero. It is the best Christmas ever. You are legends!","The star shines on the tree. Lights come on, and snow starts to fall. {G}The orc laughs with the children. {/G}Rudy is happy. “Merry Christmas!”","The star is a little bent and the tree has some broken branches, but it still shines. {G}The orc shares his hot chocolate. {/G}You are tired and cold, but happy. Merry Christmas!"];
 var _act11=act;act=async function(ok,c,key){var r=await _act11(ok,c,key);if(ok&&key=='7_cave'&&c[1]=='Smart')P.gob=1;return r};
 var _end11=end7;end7=function(){if(SI==7){END7[7]=GBASE.map(function(t){return t.replace(/\{G\}(.*?)\{\/G\}/g,function(a,b){return P.gob?b:''})});
- var s=document.querySelector('#app .art svg');if(s&&!s.dataset.gb){s.dataset.gb=1;var g=s.querySelector("g[data-n='goblin']");if(g){if(P.id!='end'){}else if(!P.gob)g.style.display='none';else if(S5.ani)g.animate([{transform:'translateY(0px)',composite:'add'},{transform:'translateY(-8px)',composite:'add'},{transform:'translateY(0px)',composite:'add'}],{duration:800,iterations:Infinity,easing:'steps(4)'})}}}
+ var s=document.querySelector('#app .art svg');if(s&&!s.dataset.gb){s.dataset.gb=1;var g=s.querySelector("g[data-n='goblin']");if(g){if(P.id!='end'){}else if(P.gob&&S5.ani)g.animate([{transform:'translateY(0px)',composite:'add'},{transform:'translateY(-8px)',composite:'add'},{transform:'translateY(0px)',composite:'add'}],{duration:800,iterations:Infinity,easing:'steps(4)'})}}}
  return _end11()};
 
 /* ===================== v13: original mage + ninja girls, walk and victory poses ===================== */
@@ -2140,19 +2140,18 @@ var PS14={
 "Climb the tree like a squirrel.":["I climb the tree ___ a squirrel.","like","as","for"]};
 function key14(a){return a.map(function(x){return x.w}).join('|')}
 function shuf14(a){var b=a.slice(),i,j,t,n=0;do{n++;for(i=b.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=b[i];b[i]=b[j];b[j]=t}}while(n<20&&b.length>2&&key14(b)==key14(a));return b}
+var PZB=4;
 function pzEnd14(i,ok,msgTxt){
- var c=P.st.sc[P.id].c[i],m=me(),r=document.getElementById('r');
+ var r=document.getElementById('r');
  try{sfx(ok)}catch(e){}
  var p=document.getElementById('pz');if(p)p.classList.add(ok?'pzok':'pzbad');
- var run=function(){return act(ok,c,SI+'_'+P.id)};
- run().then(function(){
-  if(ok)m.stars++;else P.hp=Math.max(0,P.hp-c[5]);
-  var hs=document.getElementById('hearts'),st=document.getElementById('stc');if(hs)hs.innerHTML=heartsHtml();if(st)st.textContent=m.stars;fx(ok,c[5],0);
-  var msg=`<p class="res ${ok?"win":"lose"}">${ok?"Correct! ⭐":"Not quite ❌"}</p><p>${msgTxt}</p><p>${ok?c[3]:c[4]}</p>`+(!ok?`<p class="lose"><b>−${c[5]} ❤️</b></p>`:"");
-  if(P.hp<=0){r.innerHTML=gbEm(msg+`<h2 class="lose">Game over 💀</h2><p>The team has no hearts. Talk together and try again!</p><button class="main" onclick="begin()">Try again</button><button onclick="menu()">Choose another story</button>`);return}
-  r.innerHTML=gbEm(msg+`<button class="main" id="nx">${ok?"Next player’s turn →":"Next player tries again →"}</button>`);
-  var nx=document.getElementById("nx");nx.onclick=function(){P.t=(P.t+1)%P.pl.length;show(ok?c[6]:P.id)};
-  nx.focus();try{nx.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}})}
+ r.innerHTML=gbEm(`<p class="res ${ok?"win":"lose"}">${ok?"Correct! +"+PZB+" bonus ⭐":"Not quite – no bonus"}</p><p>${msgTxt}</p><button class="main" id="pzgo">Now roll the dice 🎲</button>`);
+ var go=document.getElementById('pzgo');
+ go.onclick=function(){P.pzb=ok?PZB:0;_pick14(i);
+  var h=[].filter.call(document.querySelectorAll('#app .card h2, #app .card p'),function(e){return /Your bonus is/.test(e.textContent)})[0];
+  if(h){var t=P.pzb,m2=me(),c2=P.st.sc[P.id].c[i],tot=m2.h.s[c2[1]]+t;h.innerHTML=h.innerHTML.replace(/Your bonus is[\s\S]*$/,'Your bonus is <b>+'+m2.h.s[c2[1]]+'</b>'+(t?' + <b>+'+t+' puzzle</b> = <b>+'+tot+'</b>':' (no puzzle bonus)')+'.')}};
+ go.focus();try{go.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}}
+var _roll14=roll;roll=function(i){var c=P.st.sc[P.id].c[i],m=me(),b=P.pzb||0;P.pzb=0;if(b)m.h.s[c[1]]+=b;try{return _roll14(i)}finally{if(b)m.h.s[c[1]]-=b}};
 var _pick14=pick;
 pick=function(i){
  var c=P.st.sc[P.id].c[i],m=me(),sk=c[1],h;
@@ -2161,7 +2160,7 @@ pick=function(i){
  return _pick14(i)};
 function pickSmart14(i,c,m){
  var tgt=PZ14[c[0]],w=tgt.split(' '),pool=shuf14(w.map(function(x,k){return {w:x,k:k}})),got=[],power=m.h.s.Smart>=3;
- el(hud()+`<div class="card"><div id="stage">${art(P.st.sc[P.id],P.id)}</div><h2>${c[0]}</h2><p class="pzt">🧠 <b>Smart challenge</b>: tap the words in the right order.</p><div id="pz"><div class="pzans" id="pza"></div><div class="pzpool" id="pzp"></div></div><div id="r"><button class="main" id="pzc">Check ✔</button>${power?`<button id="pzh">✨ ${esc(m.h.n)} power: hint</button>`:''}<button id="pzr">↺ Reset</button></div></div>`);
+ el(hud()+`<div class="card"><div id="stage">${art(P.st.sc[P.id],P.id)}</div><h2>${c[0]}</h2><p class="pzt">🧠 <b>Smart puzzle</b>: tap the words in the right order to win a roll bonus.</p><div id="pz"><div class="pzans" id="pza"></div><div class="pzpool" id="pzp"></div></div><div id="r"><button class="main" id="pzc">Check ✔</button>${power?`<button id="pzh">✨ ${esc(m.h.n)} power: hint</button>`:''}<button id="pzr">↺ Reset</button></div></div>`);
  function draw(){
   var a=document.getElementById('pza'),p=document.getElementById('pzp');if(!a)return;
   a.innerHTML=got.length?got.map(function(o,n){return `<button class="chip on" data-n="${n}">${esc(o.w)}</button>`}).join(''):'<span class="pzph">…</span>';
@@ -2182,7 +2181,7 @@ function pickSmart14(i,c,m){
 function pickSneaky14(i,c,m){
  var d=PS14[c[0]],right=d[1],opts=shuf14(d.slice(1).map(function(x){return {w:x}})),power=m.h.s.Sneaky>=3;
  var sent=function(fill){return esc(d[0]).replace('___',`<span class="blank">${fill?esc(fill):'&nbsp;&nbsp;&nbsp;&nbsp;'}</span>`)};
- el(hud()+`<div class="card"><div id="stage">${art(P.st.sc[P.id],P.id)}</div><h2>${c[0]}</h2><p class="pzt">🤫 <b>Sneaky challenge</b>: choose the correct word.</p><div id="pz"><div class="pzsent" id="pzs">${sent('')}</div><div class="pzpool" id="pzp">${opts.map(function(o){return `<button class="chip opt" data-w="${esc(o.w)}">${esc(o.w)}</button>`}).join('')}</div></div><div id="r">${power?`<button id="pzh">✨ ${esc(m.h.n)} power: remove a wrong word</button>`:''}</div></div>`);
+ el(hud()+`<div class="card"><div id="stage">${art(P.st.sc[P.id],P.id)}</div><h2>${c[0]}</h2><p class="pzt">🤫 <b>Sneaky puzzle</b>: choose the correct word to win a roll bonus.</p><div id="pz"><div class="pzsent" id="pzs">${sent('')}</div><div class="pzpool" id="pzp">${opts.map(function(o){return `<button class="chip opt" data-w="${esc(o.w)}">${esc(o.w)}</button>`}).join('')}</div></div><div id="r">${power?`<button id="pzh">✨ ${esc(m.h.n)} power: remove a wrong word</button>`:''}</div></div>`);
  var hb=document.getElementById('pzh');
  if(hb)hb.onclick=function(){var w=[].filter.call(document.querySelectorAll('#pzp .opt:not(.gone)'),function(b){return b.dataset.w!=right})[0];if(w){w.classList.add('gone');w.disabled=true}hb.remove()};
  [].forEach.call(document.querySelectorAll('#pzp .opt'),function(b){b.onclick=function(){
@@ -2207,6 +2206,39 @@ R(g,8,7,17,3,'W');R(g,9,3,15,4,'S');R(g,11,1,11,3,'S');R(g,14,0,6,2,'S');R(g,22,
 fin('orc','C#4f8a3a V#8b5a2b T#7a4a22 t#a8743a e#ffe14d S#dc2626 W#ffffff',g);
 var _po=pix;pix=function(n,c){return _po(n=='goblin'&&typeof SI!='undefined'&&SI==7&&PX.orc?'orc':n,c)};var _ss=sprSvg;sprSvg=function(n,c,h,cl){return _ss(n=='goblin'&&typeof SI!='undefined'&&SI==7&&PX.orc?'orc':n,c,h,cl)};
 if(typeof PX!='undefined'&&PX.orc==null){}
+})();
+
+/* ===================== v16: team tower (Christmas), no slapping friends, cameo guests in every ending ===================== */
+(function(){
+var X={'0_end':'dog 165 188 .42;cat 285 186 .7;dragon 362 190 .4',
+'1_end':'dog 160 190 .42;cat 250 190 .7;crab 368 192 .4',
+'2_end':'cat 160 188 .7;alien 310 188 .45;dragon 356 188 .36',
+'3_end':'dog 180 188 .42;ghost 150 172 .42;dragon 362 190 .34',
+'4_end':'cat 170 188 .7;dog 205 190 .42;dragon 366 190 .34',
+'5_end':'cat 170 188 .7;goblin 126 188 .4;dragon 366 190 .34',
+'6_end':'dog 170 188 .42;wolf 140 188 .4;dragon 366 190 .34',
+'7_end':'cat 120 188 .7;dog 210 190 .42;dragon 366 190 .34'};
+for(var k in X)if(SCN[k]&&SCN[k].indexOf('cameo')<0)SCN[k]+=';'+X[k];
+/* friends are never slapped away */
+var FR={granny:1,teacher:1,fisher:1,kid:1,santa:1,snowman:1,reindeer:1,cat:1,elephant:1,elephantB:1,dog:1};
+['hit','shout','bounce'].forEach(function(n){var o=K[n];if(o)K[n]=function(c,t){var a=[].slice.call(arguments);if(t&&FR[t.n])a[1]=null;return o.apply(this,a)}});
+/* team tower: friends stack up so the hero can reach the top of the tree */
+K.tower=async function(c,t,ok){
+ var tx=200,pn=[].map.call(c.svg.querySelectorAll('text.pn'),function(x){return x.previousElementSibling}).filter(function(g){return g!==c.h}).slice(0,2),
+  hgt=40,cl=[],i,top=192-hgt*pn.length;
+ await go(c,tx);pn.forEach(function(g){g.style.visibility='hidden'});
+ for(i=0;i<pn.length;i++){var sp=pn[i].querySelector('.hero'),y=192-hgt*i,e=ad(c,"<g><g transform='translate("+(tx+(i?4:-2))+" "+y+") scale(.62)'>"+(sp?sp.innerHTML:'')+"</g></g>");e.firstChild.style.transformOrigin=(tx)+'px 192px';cl.push(e);
+  an(e.firstChild,[{transform:'translateY(-10px)'},{transform:'translateY(0)'}],260,'steps(3)');beep(300+i*80,.1,'square',.08);await sleep(280)}
+ await hk(c,[{x:tx,y:192},{x:tx,y:192-hgt*pn.length-18},{x:tx+8,y:top}],700,'steps(7)');
+ var b=ad(c,bub(tx,top-60,ok?'UP!':'WOBBLE…'));
+ var wob=cl.map(function(e){return an(e.firstChild,[{transform:'rotate(0deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(0deg)'}],900,'steps(9)')});
+ await sleep(950);
+ if(ok){pow(c,245,86,'#ffe14d');beep(660,.15,'triangle',.12);await sleep(200);beep(880,.25,'triangle',.12)}
+ else{beep(150,.4,'sawtooth',.1);cl.forEach(function(e,j){an(e.firstChild,[{transform:'rotate(0deg)',opacity:1},{transform:'rotate('+(j?70:-70)+'deg) translateY(10px)',opacity:1},{transform:'rotate('+(j?90:-90)+'deg) translateY(10px)',opacity:.4}],600,'steps(6)')});
+  await hk(c,[{x:tx+8,y:top},{x:tx+20,y:192}],500,'steps(5)');await sleep(300)}
+ b.remove();cl.forEach(function(e){e.remove()});pn.forEach(function(g){g.style.visibility=''});
+ await hk(c,[{x:tx+(ok?8:20),y:192},{x:tx,y:192}],200);await home(c,tx,450)};
+FK['7_tree_Strong']='tower';FF['7_tree_Strong']='tower';
 })();
 
 menu();
