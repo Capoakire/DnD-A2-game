@@ -1959,7 +1959,7 @@ SCN['7_forest']='#1e3a5f,#7aa2d8,#f1f5f9,meadow,snow|moon 340 40 1;pine 36 172 1
 SCN['7_reindeer']='#334155,#8fb3de,#f1f5f9,meadow,snow|moon 60 44 1;pine 40 172 1.4;pine 365 172 1.6;reindeer 248 190 .85;rock 222 197 .3 #f1f5f9;rock 276 197 .26 #e2ecf6';
 SCN['7_cave']='#0c4a6e,#38bdf8,#bae6fd,cavein,dust|glow 55 112 1 #7dd3fc;crystal 55 172 1.4 #67e8f9;glow 350 112 1 #a5f3fc;crystal 355 172 1.7 #a5f3fc;bigstar 222 172 .9;goblin 292 186 .8';
 SCN['7_tree']='#1e293b,#3b5aa8,#f8fafc,meadow,snow|moon 340 44 1.1;cabin 80 172 .5 #b45309;xtreeN 245 190 1.1;granny 160 184 .32;kid 320 186 .38 #ec4899;gift 190 192 .4 #ef4444;pine 380 172 1.4';
-SCN['7_end']='#0f172a,#312e81,#f8fafc,meadow,snow|moon 60 40 1.2;cabin 85 172 .5 #b45309;xtree 235 190 1.1;reindeer 160 188 .55;santa 330 188 .6;gift 290 192 .4 #3b82f6;gift 365 192 .4 #10b981;goblin 195 188 .45;kid 275 188 .36 #ec4899';
+SCN['7_end']='#0f172a,#312e81,#f8fafc,meadow,snow|moon 60 40 1.2;cabin 85 172 .5 #b45309;xtree 235 190 1.1;reindeer 140 188 .5;santa 330 188 .6;gift 290 192 .4 #3b82f6;gift 365 192 .4 #10b981;goblin 192 190 .58;kid 275 188 .36 #ec4899';
 Object.assign(WX,{'7_square':'snow','7_forest':'snow','7_reindeer':'snow','7_cave':'dust','7_tree':'snow','7_end':'snow'});
 IMM.xtree=1;IMM.xtreeN=1;IMM.bigstar=1;IMM.santa=1;IMM.reindeer=1;
 PRI.push('reindeer');
@@ -2147,17 +2147,18 @@ function pzEnd14(i,ok,msgTxt){
  var p=document.getElementById('pz');if(p)p.classList.add(ok?'pzok':'pzbad');
  r.innerHTML=gbEm(`<p class="res ${ok?"win":"lose"}">${ok?"Correct! +"+PZB+" bonus ⭐":"Not quite – no bonus"}</p><p>${msgTxt}</p><button class="main" id="pzgo">Now roll the dice 🎲</button>`);
  var go=document.getElementById('pzgo');
- go.onclick=function(){P.pzb=ok?PZB:0;_pick14(i);
+ go.onclick=function(){P.pzb=ok?PZB:0;_pick14(i);hideBo14(i);
   var h=[].filter.call(document.querySelectorAll('#app .card h2, #app .card p'),function(e){return /Your bonus is/.test(e.textContent)})[0];
   if(h){var t=P.pzb,m2=me(),c2=P.st.sc[P.id].c[i],tot=m2.h.s[c2[1]]+t;h.innerHTML=h.innerHTML.replace(/Your bonus is[\s\S]*$/,'Your bonus is <b>+'+m2.h.s[c2[1]]+'</b>'+(t?' + <b>+'+t+' puzzle</b> = <b>+'+tot+'</b>':' (no puzzle bonus)')+'.')}};
  go.focus();try{go.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}}
 var _roll14=roll;roll=function(i){var c=P.st.sc[P.id].c[i],m=me(),b=P.pzb||0;P.pzb=0;if(b)m.h.s[c[1]]+=b;try{return _roll14(i)}finally{if(b)m.h.s[c[1]]-=b}};
 var _pick14=pick;
+function hideBo14(i){try{var c=P.st.sc[P.id].c[i],b=document.getElementById('bo');if(b&&c[1]!='Strong'){var e=b.closest('label,div,p')||b.parentNode;e.remove()}}catch(x){}}
 pick=function(i){
  var c=P.st.sc[P.id].c[i],m=me(),sk=c[1],h;
  if(sk=='Smart'&&PZ14[c[0]])return pickSmart14(i,c,m);
  if(sk=='Sneaky'&&PS14[c[0]])return pickSneaky14(i,c,m);
- return _pick14(i)};
+ var r=_pick14(i);hideBo14(i);return r};
 function pickSmart14(i,c,m){
  var tgt=PZ14[c[0]],w=tgt.split(' '),pool=shuf14(w.map(function(x,k){return {w:x,k:k}})),got=[],power=m.h.s.Smart>=3;
  el(hud()+`<div class="card"><div id="stage">${art(P.st.sc[P.id],P.id)}</div><h2>${c[0]}</h2><p class="pzt">🧠 <b>Smart puzzle</b>: tap the words in the right order to win a roll bonus.</p><div id="pz"><div class="pzans" id="pza"></div><div class="pzpool" id="pzp"></div></div><div id="r"><button class="main" id="pzc">Check ✔</button>${power?`<button id="pzh">✨ ${esc(m.h.n)} power: hint</button>`:''}<button id="pzr">↺ Reset</button></div></div>`);
@@ -2217,7 +2218,7 @@ var X={'0_end':'dog 165 188 .42;cat 285 186 .7;dragon 362 190 .4',
 '4_end':'cat 170 188 .7;dog 205 190 .42;dragon 366 190 .34',
 '5_end':'cat 170 188 .7;goblin 126 188 .4;dragon 366 190 .34',
 '6_end':'dog 170 188 .42;wolf 140 188 .4;dragon 366 190 .34',
-'7_end':'cat 120 188 .7;dog 210 190 .42;dragon 366 190 .34'};
+'7_end':'cat 106 188 .7;dog 232 192 .36;dragon 366 190 .34'};
 for(var k in X)if(SCN[k]&&SCN[k].indexOf('cameo')<0)SCN[k]+=';'+X[k];
 /* friends are never slapped away */
 var FR={granny:1,teacher:1,fisher:1,kid:1,santa:1,snowman:1,reindeer:1,cat:1,elephant:1,elephantB:1,dog:1};
