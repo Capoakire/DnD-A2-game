@@ -193,6 +193,7 @@ body.noani *{animation-play-state:paused!important}
 .pzans,.pzpool{display:flex!important}.pzsent{display:block!important;line-height:1.8}
 button.chip{width:auto!important;display:inline-block!important;flex:none;margin:0!important;padding:6px 12px!important}
 .pzpool{justify-content:center}
+body::after{content:"build 17";position:fixed;right:6px;bottom:4px;font:10px monospace;opacity:.45;pointer-events:none}
 </style>
 </head>
 <body>
@@ -2240,6 +2241,19 @@ K.tower=async function(c,t,ok){
  b.remove();cl.forEach(function(e){e.remove()});pn.forEach(function(g){g.style.visibility=''});
  await hk(c,[{x:tx+(ok?8:20),y:192},{x:tx,y:192}],200);await home(c,tx,450)};
 FK['7_tree_Strong']='tower';FF['7_tree_Strong']='tower';
+})();
+
+/* ===================== v17: cute baby reindeer (Rudy) ===================== */
+(function(){var G=PXH.G,P=PXH.P,R=PXH.R,E=PXH.E,Ln=PXH.Ln,g=G(22,20);
+R(g,3,15,2,4,'C');R(g,6,16,2,3,'C');R(g,10,15,2,4,'C');R(g,13,16,2,3,'C');[3,6,10,13].forEach(function(x){R(g,x,18,2,1,'T')});
+E(g,8,12,6,4,'C');E(g,8,14,4,2,'H','C');R(g,1,9,3,3,'w');
+Ln(g,12,3,11,0,1,'T');Ln(g,12,2,14,0,1,'T');Ln(g,17,3,17,0,1,'T');Ln(g,17,2,19,0,1,'T');
+E(g,9,5,2,2,'C');P(g,9,5,'p');E(g,21,5,2,2,'C');P(g,21,5,'p');
+E(g,15,8,6,5,'C');E(g,17,11,3,2,'H','C');
+R(g,13,7,3,3,'k');R(g,18,7,3,3,'k');P(g,13,7,'w');P(g,18,7,'w');P(g,15,9,'w');P(g,20,9,'w');
+R(g,18,10,3,2,'r');P(g,18,10,'w');P(g,12,10,'p');P(g,21,10,'p');
+R(g,11,13,8,2,'R');R(g,13,13,1,2,'w');R(g,16,13,1,2,'w');
+PXH.fin('reindeer',"C#b9773b T#6b3f1a r#ef2b2b R#d62828 p#f49aa8 w#ffffff",g);
 })();
 
 menu();
