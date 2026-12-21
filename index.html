@@ -193,7 +193,7 @@ body.noani *{animation-play-state:paused!important}
 .pzans,.pzpool{display:flex!important}.pzsent{display:block!important;line-height:1.8}
 button.chip{width:auto!important;display:inline-block!important;flex:none;margin:0!important;padding:6px 12px!important}
 .pzpool{justify-content:center}
-body::after{content:"build 24";position:fixed;right:6px;bottom:4px;font:10px monospace;opacity:.45;pointer-events:none}
+body::after{content:"build 26";position:fixed;right:6px;bottom:4px;font:10px monospace;opacity:.45;pointer-events:none}
 .bbar{display:flex;justify-content:space-between;align-items:center;padding:8px;font-size:10px}
 .bhp{margin:0 4px 6px;font-size:9px}.bhpo{height:12px;border:3px solid var(--ink);background:#3b0a0a;margin-top:3px}.bhpi,#bhpi{height:100%;width:100%;background:#ef4444}
 #bctl{display:flex;gap:8px;margin-top:8px;user-select:none;-webkit-user-select:none}
@@ -2266,7 +2266,7 @@ PXH.fin('reindeer',"C#b9773b T#6b3f1a r#ef2b2b R#d62828 p#f49aa8 w#ffffff",g);
 /* ===================== v18: FINAL BOSS – Professor Vesper (side-scrolling action fight) ===================== */
 (function(){
 var G=PXH.G,Pp=PXH.P,R=PXH.R,E=PXH.E,Pl=PXH.Pl,Ln=PXH.Ln,g;
-/* Akire + dragon form: 30-frame procedural animation loops (played at 30 fps) */
+/* Robert + dragon form: 30-frame procedural animation loops (played at 30 fps) */
 var PAL_L="C#991b1b N#991b1b L#7f1d1d B#dc2626 s#f0d9c4 a#161022 e#ff3b3b y#e5b53a r#ff3b3b g#22c55e",PAL_D="C#a11d33 S#dc2626 W#166534 V#22a65e M#052e16 H#f5f5f4 e#ffe14d y#e5b53a f#ff8a00 g#22c55e r#ef2b2b d#7a1226";
 function genLord(name,i,mode){var g=G(24,44),o=8,t=i/30*Math.PI*2,sw=Math.sin(t),sw2=Math.sin(t+1.3),cast=mode=='C',ar=cast?Math.min(1,i/10):0,fl=cast?1:0,j=cast?(i%2?1:0):0;
  function r(x,y,w,h,c){R(g,x,y+o,w,h,c)}function pl(a,c){Pl(g,a.map(function(q){return [q[0],q[1]+o]}),c)}function e(x,y,rx,ry,c){E(g,x,y+o,rx,ry,c)}function p(x,y,c){Pp(g,x,y+o,c)}function ln(x0,y0,x1,y1,w,c){Ln(g,x0,y0+o,x1,y1+o,w,c)}
@@ -2387,17 +2387,17 @@ function die(){var B=S.b;S.dead=1;S.over=1;S.clear=1;S.shake=1.6;try{nz(.8,2000,
  say2('Ho ho… A+ for you…',B.x,GY-130,1800);setTimeout(win,2600)}
 function endScreen(){S.run=0;if(S.kd){document.removeEventListener('keydown',S.kd);document.removeEventListener('keyup',S.ku)}try{MUS.play(THEME[SI]||'adv')}catch(e){}}
 function win(){endScreen();P.pl.forEach(function(p){p.stars=(p.stars||0)+5});
- el(`<h1>🏆 VICTORY! 🏆</h1><div class="card"><div class="art svg"><svg viewBox='0 0 400 200' preserveAspectRatio='xMidYMid slice' shape-rendering='crispEdges'>${bg()}<g transform='translate(250 176) scale(.8)'>${pix('lord','#1e1b4b')}</g><g transform='translate(120 176) scale(.9)'>${pix(HK[me().h.n],PC[P.t%6])}</g></svg></div><h2 class="win">Class dismissed!</h2><p class="scene">The magic Santa hat falls off. Akire is just your teacher again and he is smiling: “Wonderful English, team! You all get an A+!”</p><p>⭐ +5 stars for every hero!</p><button class="main" onclick="bossIntro()">⚔ Fight again</button><button onclick="menu()">Choose a story</button></div>`);try{MUS.sting(true)}catch(e){}}
-function lose(){endScreen();el(`<h1>💀 Defeated 💀</h1><div class="card"><h2 class="lose">Detention for everybody!</h2><p class="scene">Akire laughs: “Ho ho ho! Study more English and come back!” Tip: watch the glowing mouth, jump over the ground flames, and take turns.</p><button class="main" onclick="bossIntro()">Try again ⚔️</button><button onclick="menu()">Choose a story</button></div>`);try{MUS.over()}catch(e){}}
+ el(`<h1>🏆 VICTORY! 🏆</h1><div class="card"><div class="art svg"><svg viewBox='0 0 400 200' preserveAspectRatio='xMidYMid slice' shape-rendering='crispEdges'>${bg()}<g transform='translate(250 176) scale(.8)'>${pix('lord','#1e1b4b')}</g><g transform='translate(120 176) scale(.9)'>${pix(HK[me().h.n],PC[P.t%6])}</g></svg></div><h2 class="win">Class dismissed!</h2><p class="scene">The magic Santa hat falls off. Robert is just your teacher again and he is smiling: “Wonderful English, team! You all get an A+!”</p><p>⭐ +5 stars for every hero!</p><button class="main" onclick="bossIntro()">⚔ Fight again</button><button onclick="menu()">Choose a story</button></div>`);try{MUS.sting(true)}catch(e){}}
+function lose(){endScreen();el(`<h1>💀 Defeated 💀</h1><div class="card"><h2 class="lose">Detention for everybody!</h2><p class="scene">Robert laughs: “Ho ho ho! Study more English and come back!” Tip: watch the glowing mouth, jump over the ground flames, and take turns.</p><button class="main" onclick="bossIntro()">Try again ⚔️</button><button onclick="menu()">Choose a story</button></div>`);try{MUS.over()}catch(e){}}
 window.bossIntro=function(){var t0=performance.now();warm();window.__warm=performance.now()-t0;
  P.hp=P.max;P.t=0;S={};
- el(`<h1>👑 FINAL BOSS 👑</h1><div class="card"><div class="art svg"><svg viewBox='0 0 400 200' preserveAspectRatio='xMidYMid slice' shape-rendering='crispEdges'>${bg()}<g transform='translate(270 176) scale(.8)'>${pix('lord','#1e1b4b')}</g><g transform='translate(90 176) scale(.9)'>${heroSpr()}</g></svg></div><h2>Akire</h2><p class="scene">Your teacher Akire drank the magic Christmas potion and became the Christmas Lord! He teleports, throws fireballs, laughs… and he has a second form.</p>
+ el(`<h1>👑 FINAL BOSS 👑</h1><div class="card"><div class="art svg"><svg viewBox='0 0 400 200' preserveAspectRatio='xMidYMid slice' shape-rendering='crispEdges'>${bg()}<g transform='translate(270 176) scale(.8)'>${pix('lord','#1e1b4b')}</g><g transform='translate(90 176) scale(.9)'>${heroSpr()}</g></svg></div><h2>Robert</h2><p class="scene">Your teacher Robert drank the magic Christmas potion and became the Christmas Lord! He teleports, throws fireballs, laughs… and he has a second form.</p>
  <ul class="rules"><li><b>◀ ▶</b> move &nbsp; <b>JUMP</b> and <b>HIT</b> buttons (or arrows + Z / X)</li><li>🔥 Jump over the ground flames!</li><li>💔 When a hero is hit, the <b>next player</b> takes the controller.</li><li>⚔ Fighter hits hard · 🔮 Wizard shoots magic · 🥷 Thief is fast and can double-jump</li></ul>
  <button class="main" onclick="bossStart()">Start the fight! ⚔️</button><button onclick="menu()">← Back</button></div>`);
  try{MUS.unlock();MUS.play('fboss')}catch(e){}};
 window.bossStart=function(){
  P.hp=P.max;P.t=0;var n=P.pl.length,max=18+4*n;
- el(`<div class="bbar"><span id="bwho"></span><span class="hearts" id="bhearts">${heartsHtml()}</span></div><div class="bhp"><b>AKIRE, THE CHRISTMAS LORD</b><div class="bhpo"><div id="bhpi"></div></div></div><div class="card"><div class="art svg" id="bossv"><svg viewBox='0 0 400 200' preserveAspectRatio='xMidYMid slice' shape-rendering='crispEdges' id="bsvg">${bg()}<g id="bwarn"></g><g id="bpil" opacity="0"><rect id="bpo" y="0" height="${GY}" fill="#fff6c0" opacity=".55"/><rect id="bpi" y="0" height="${GY}" fill="#fff"/></g><ellipse id="bsh" cx="0" cy="0" rx="20" ry="3" fill="#000" opacity=".35"/><g id="bb"><g id="bbi">${pix('lord','#1e1b4b')}</g></g><g id="bh"><g id="bhi">${heroSpr()}</g></g><g id="bfxl"></g><g id="bbub"></g><rect id="bfl" width="400" height="200" fill="#fff" opacity="0"/></svg></div>
+ el(`<div class="bbar"><span id="bwho"></span><span class="hearts" id="bhearts">${heartsHtml()}</span></div><div class="bhp"><b>ROBERT, THE CHRISTMAS LORD</b><div class="bhpo"><div id="bhpi"></div></div></div><div class="card"><div class="art svg" id="bossv"><svg viewBox='0 0 400 200' preserveAspectRatio='xMidYMid slice' shape-rendering='crispEdges' id="bsvg">${bg()}<g id="bwarn"></g><g id="bpil" opacity="0"><rect id="bpo" y="0" height="${GY}" fill="#fff6c0" opacity=".55"/><rect id="bpi" y="0" height="${GY}" fill="#fff"/></g><ellipse id="bsh" cx="0" cy="0" rx="20" ry="3" fill="#000" opacity=".35"/><g id="bb"><g id="bbi">${pix('lord','#1e1b4b')}</g></g><g id="bh"><g id="bhi">${heroSpr()}</g></g><g id="bfxl"></g><g id="bbub"></g><rect id="bfl" width="400" height="200" fill="#fff" opacity="0"/></svg></div>
  <div id="bctl"><button id="bl">◀</button><button id="br">▶</button><span style="flex:1"></span><button id="bj">JUMP</button><button id="ba">HIT</button></div></div>`);
  var w=document.getElementById('bwho');w.innerHTML=sprSvg(HK[me().h.n],PC[P.t%6],24,'ic')+' '+esc(me().name);
  S={run:1,xf:0,t:0,k:{l:0,r:0,j:0,a:0},jp:0,ap:0,pt:[],fb:[],wn:[],shake:0,flash:0,
@@ -2510,11 +2510,77 @@ function draw(){var H=S.h,B=S.b,sh=S.shake>0?(Math.random()-.5)*5:0;
 })();
 
 (function(){function add(){try{var w=document.querySelector('#app h2.win');if(!w||document.getElementById('bossbtn')||document.getElementById('bossv'))return;
- var b=document.createElement('button');b.id='bossbtn';b.className='main';b.textContent='👑 Final boss: Akire';b.onclick=function(){bossIntro()};
+ var b=document.createElement('button');b.id='bossbtn';b.className='main';b.textContent='👑 Final boss: Robert';b.onclick=function(){bossIntro()};
  var f=w.parentNode.querySelector('button');if(f)f.parentNode.insertBefore(b,f);else w.parentNode.appendChild(b)}catch(e){}}
  new MutationObserver(add).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})})();
 
 menu();
+</script>
+<script>/* build 26: livelier idle + walk animations for every character */
+(function(){
+var st=document.createElement('style');st.textContent=`
+.hero{transform-box:fill-box;transform-origin:50% 100%}
+.hb{animation:hbr 2.8s ease-in-out infinite}
+@keyframes hbr{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(1.015,.985) rotate(-1.2deg)}50%{transform:scale(.99,1.03) rotate(0)}75%{transform:scale(1.015,.985) rotate(1.2deg)}}
+.hb.on{animation:hbo 1.2s ease-in-out infinite}
+@keyframes hbo{0%,100%{transform:translateY(0) scale(1.02,.97)}45%{transform:translateY(-3px) scale(.98,1.04)}}
+.fin .hero{animation:hwin .85s ease-in-out infinite}
+@keyframes hwin{0%,100%{transform:translateY(0) scale(1.07,.9) rotate(0)}18%{transform:translateY(0) scale(1.07,.9) rotate(0)}50%{transform:translateY(-14px) scale(.93,1.1) rotate(-5deg)}82%{transform:translateY(0) scale(1.05,.93) rotate(0)}}
+.fin .hero:nth-child(even){animation-name:hwin2}
+@keyframes hwin2{0%,100%{transform:translateY(0) scale(1.07,.9)}18%{transform:translateY(0) scale(1.07,.9)}50%{transform:translateY(-14px) scale(.93,1.1) rotate(5deg)}82%{transform:translateY(0) scale(1.05,.93)}}
+.av.on b svg{animation:hbo 1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.story .big svg{animation:hbr 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.art g[data-n]>g{transform-box:fill-box;transform-origin:50% 100%}
+.art g[data-n]>g.p{animation:none}
+.art g[data-n]>g.p{animation:nbr 3.2s ease-in-out infinite}
+@keyframes nbr{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,.97)}}
+.art g[data-n]>g.p.a-dragon{animation:adr 3.4s ease-in-out infinite}
+@keyframes adr{0%,100%{transform:translateY(0) rotate(0) scale(1,1)}30%{transform:translateY(-3px) rotate(-1.2deg) scale(1.02,.99)}60%{transform:translateY(-1px) rotate(1deg) scale(.99,1.03)}}
+.a-cat{animation:acat 2.2s ease-in-out infinite!important}@keyframes acat{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.95)}}
+.a-dog,.a-wolf{animation:adog 1.1s ease-in-out infinite!important}@keyframes adog{0%,100%{transform:skewX(0) scale(1,1)}25%{transform:skewX(-2deg) scale(1,1.02)}75%{transform:skewX(2deg) scale(1,.98)}}
+.a-spider{animation:asp 1.8s ease-in-out infinite!important}@keyframes asp{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-5px) scale(.94,1.08)}}
+.a-crab{animation:acr 1.4s steps(8) infinite!important}@keyframes acr{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-3px) rotate(-2deg)}75%{transform:translateX(3px) rotate(2deg)}}
+.a-elephant,.a-elephantB{animation:ael 4s ease-in-out infinite!important}@keyframes ael{0%,100%{transform:rotate(0) scale(1,1)}30%{transform:rotate(-1.3deg) scale(1.01,.99)}70%{transform:rotate(1.3deg) scale(.99,1.01)}}
+.a-robot{animation:arb 1.2s steps(1) infinite!important}@keyframes arb{0%{transform:rotate(0)}25%{transform:rotate(-2deg) translateY(-1px)}50%{transform:rotate(0)}75%{transform:rotate(2deg) translateY(-1px)}}
+.a-alien{animation:aal 1.6s ease-in-out infinite!important}@keyframes aal{0%,100%{transform:translateY(0) scale(1.03,.96)}50%{transform:translateY(-5px) scale(.96,1.05) rotate(2deg)}}
+.a-snake{animation:asn 2.2s ease-in-out infinite!important}@keyframes asn{0%,100%{transform:skewX(-4deg)}50%{transform:skewX(4deg) scaleY(1.03)}}
+.a-croc{animation:acc 3.6s ease-in-out infinite!important}@keyframes acc{0%,100%{transform:scale(1,1)}50%{transform:scale(1.01,1.05) rotate(-.8deg)}}
+.a-goblin{animation:agb 1.6s ease-in-out infinite!important}@keyframes agb{0%,100%{transform:rotate(0) scale(1,1)}30%{transform:rotate(-2deg) scale(1.02,.97)}70%{transform:rotate(2deg) scale(.99,1.02)}}
+.a-granny,.a-teacher,.a-fisher,.a-kid{animation:ahu 3s ease-in-out infinite!important}@keyframes ahu{0%,100%{transform:scale(1,1) rotate(0)}30%{transform:scale(1.015,.985) rotate(-1deg)}60%{transform:scale(.99,1.025) rotate(0)}85%{transform:scale(1.01,.99) rotate(.8deg)}}
+.a-kid{animation-duration:1.4s!important}
+.a-santa{animation:asa 1.5s ease-in-out infinite!important}@keyframes asa{0%,100%{transform:scale(1,1)}20%{transform:scale(1.02,.95)}40%{transform:scale(.99,1.03)}60%{transform:scale(1.02,.96)}80%{transform:scale(1,1)}}
+.a-snowman{animation:asw 3s ease-in-out infinite!important}@keyframes asw{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.a-reindeer{animation:are 1.8s ease-in-out infinite!important}@keyframes are{0%,100%{transform:rotate(0) translateY(0)}35%{transform:rotate(-2.5deg) translateY(1px)}70%{transform:rotate(1.5deg) translateY(-1px)}}
+.a-ghost{animation:agh 2.8s ease-in-out infinite!important}@keyframes agh{0%,100%{transform:translateY(0) rotate(-2deg);opacity:.95}50%{transform:translateY(-10px) rotate(2deg) scale(1.03,1.06);opacity:.7}}
+.a-bat{animation:aba .5s steps(2) infinite!important}@keyframes aba{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-4px) scale(1.15,.8)}}
+.a-rocket{animation:aro .14s steps(2) infinite!important}@keyframes aro{0%,100%{transform:translate(0,0)}50%{transform:translate(1px,-1px)}}
+.a-boat,.a-ship{animation:abo 3.4s ease-in-out infinite!important}@keyframes abo{0%,100%{transform:rotate(-2.5deg) translateY(0)}50%{transform:rotate(2.5deg) translateY(2px)}}
+.a-balloon{animation:abl 3.5s ease-in-out infinite!important}@keyframes abl{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.a-fire,.a-torch,.a-campfire,.a-candle{animation:afi .42s steps(3) infinite!important}@keyframes afi{0%{transform:scale(1,1) skewX(0)}33%{transform:scale(.92,1.14) skewX(-4deg)}66%{transform:scale(1.06,.96) skewX(3deg)}}
+.a-bell{animation:abe 1.6s ease-in-out infinite!important;transform-origin:50% 0!important}@keyframes abe{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.a-gift,.a-star,.a-bigstar,.a-heart,.a-crystal{animation:apu 1.4s ease-in-out infinite!important}@keyframes apu{0%,100%{transform:scale(1,1)}50%{transform:scale(1.08,1.08)}}
+@media (prefers-reduced-motion:reduce){.hb,.hb.on,.fin .hero,.art g[data-n]>g,.av.on b svg,.story .big svg{animation:none!important}}
+`;document.head.appendChild(st);
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tag(root){(root||document).querySelectorAll('.art g[data-n]').forEach(function(o){if(o._t)return;o._t=1;var g=o.firstElementChild&&o.querySelector(':scope>g');if(!g)return;var n=o.getAttribute('data-n');g.classList.add('a-'+n);
+  if(!g.className.baseVal.match(/\b(p|fl|gh|sw|dr|wv)\b/)&&!/^(tree|pine|house|cave|rock|bush|door|table|chest)/.test(n)&&{santa:1,snowman:1,reindeer:1,gift:1,star:1,bigstar:1,heart:1,crystal:1,balloon:1,candle:1,campfire:1}[n]==null){}})}
+new MutationObserver(function(){tag()}).observe(document.documentElement,{childList:true,subtree:true});tag();
+/* walking: step bounce, lean, landing squash */
+function walkFx(el,ms,d,dir,inv){if(RM||!el||!el.animate||d<8)return;var n=Math.max(1,Math.round(d/15)),kf=[],i;
+ for(i=0;i<n;i++){kf.push({offset:i/n,transform:'rotate('+(dir*inv*3)+'deg) scale(1.06,.93)'});kf.push({offset:(i+.5)/n,transform:'translateY(-6px) rotate('+(dir*inv*3)+'deg) scale(.96,1.07)'})}
+ kf.push({offset:1,transform:'rotate(0) scale(1,1)'});
+ el.animate(kf,{duration:ms,easing:'ease-in-out'})}
+var _hk=window.hk;
+window.hk=function(c,arr,ms,ease){var xs=arr.map(function(k){return k.x==null?c.hx:k.x}),ys=arr.every(function(k){return k.y==null||k.y===192}),d=0,i;
+ for(i=1;i<xs.length;i++)d+=Math.abs(xs[i]-xs[i-1]);
+ var inner=c.h&&c.h.querySelector&&c.h.querySelector('.hero'),dir=xs[xs.length-1]>=xs[0]?1:-1;
+ if(ys&&d>=8){walkFx(inner,ms,d,dir,1);if(/^steps\(\d\)$/.test(ease||''))ease='steps('+Math.max(5,Math.min(40,Math.round(d/4)))+')'}
+ return _hk.call(this,c,arr,ms,ease)};
+var _mvg=window.mvg;
+if(_mvg)window.mvg=function(o,pts,ms,delay){var d=0,px=o.hx,i;pts.forEach(function(p){var x=p.x==null?px:p.x;d+=Math.abs(x-px);px=x});
+ var inner=o.g&&o.g.querySelector&&o.g.querySelector('.hero');if(d>=8&&inner&&!RM)setTimeout(function(){walkFx(inner,ms,d,px>=o.hx?1:-1,1)},delay||0);
+ return _mvg.call(this,o,pts,ms,delay)};
+})();
 </script>
 </body>
 </html>
